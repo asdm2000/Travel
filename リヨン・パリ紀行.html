@@ -262,6 +262,66 @@
 
       .ratebox{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
       .ratebox input{width:110px; min-height:40px; font-size:1rem; padding:6px 10px; border:1.5px solid var(--line2); border-radius:8px; background:var(--card); color:var(--ink)}
+      /* ---------- Le Train Bleu menu (merged) ---------- */
+      .ltb{--bord:#7c1d2e; margin-top:6px}
+      @media (prefers-color-scheme: dark){ .ltb{--bord:#e59aa7} }
+      .ltb .fr{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+      .ltb .hidden{display:none !important}
+      .ltb .tabs{display:flex; gap:8px}
+      .ltb .tab{flex:1; font:inherit; font-size:1rem; font-weight:700; cursor:pointer; min-height:44px; padding:10px 8px; border-radius:10px; border:1.5px solid var(--gold); background:var(--card); color:var(--ink)}
+      .ltb .tab small{display:block; font-family:"Shippori Mincho B1",serif; font-weight:700; letter-spacing:.12em; font-size:.78rem; color:var(--gold)}
+      .ltb .tab[aria-selected="true"]{background:var(--blue); color:#fff; border-color:var(--blue)}
+      .ltb .tab[aria-selected="true"] small{color:#fff}
+      @media (prefers-color-scheme: dark){ .ltb .tab[aria-selected="true"]{color:#10131a} .ltb .tab[aria-selected="true"] small{color:#10131a} }
+      .ltb .search{margin-top:10px}
+      .ltb .search input{width:100%; font:inherit; font-size:1rem; min-height:44px; padding:10px 14px; border:1.5px solid var(--line2); border-radius:10px; background:var(--card); color:var(--ink)}
+      .ltb .search input:focus{outline:2px solid var(--gold); outline-offset:1px}
+      .ltb .noresult{display:none; text-align:center; color:var(--muted); padding:26px 0}
+      .ltb .chips{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px}
+      .ltb .chips a{display:inline-flex; align-items:center; min-height:38px; padding:4px 14px; border:1px solid var(--line2); border-radius:999px; background:var(--card); color:var(--ink); text-decoration:none; font-size:.88rem; font-weight:700; box-shadow:var(--shadow)}
+      .ltb section.tbmenu{margin-top:38px; scroll-margin-top:70px}
+      .ltb .msec-head{text-align:center; margin-bottom:18px}
+      .ltb .sec-fr{font-family:"Shippori Mincho B1",serif; font-size:clamp(1.5rem,5.4vw,2rem); font-weight:800; letter-spacing:.12em; color:var(--blue); margin:0; line-height:1.25}
+      .ltb .sec-sub{margin-top:2px; font-size:.95rem}
+      .ltb .sec-sub .jp-h{color:var(--bord); font-weight:700}
+      .ltb .sec-sub .en-h{font-family:"Shippori Mincho B1",serif; letter-spacing:.22em; font-size:.82rem; color:var(--muted); text-transform:uppercase}
+      .ltb .sec-note{text-align:center; color:var(--muted); font-size:.88rem; margin:-8px 0 14px}
+      .ltb .subhead{font-family:"Shippori Mincho B1",serif; font-weight:800; letter-spacing:.14em; color:var(--gold); font-size:1.05rem; margin:26px 0 8px; text-transform:uppercase}
+      .ltb .subhead .jp-h{letter-spacing:0; color:var(--bord); font-size:.92rem; text-transform:none}
+      .ltb ul.items{list-style:none; margin:0; padding:0}
+      .ltb li.item{padding:11px 2px 12px; border-bottom:1px dotted var(--line2)}
+      .ltb li.item:last-child{border-bottom:none}
+      .ltb .mrow{display:flex; align-items:baseline; gap:8px}
+      .ltb .name{font-size:1rem}
+      .ltb .name .fr{font-size:1.1rem; font-weight:700}
+      .ltb .name .jp{color:var(--bord); font-size:.93rem}
+      .ltb .dots{flex:1; border-bottom:1px dotted var(--line2); transform:translateY(-4px); min-width:14px}
+      .ltb .price{font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:1.15rem; color:var(--blue); white-space:nowrap}
+      .ltb .en{margin:1px 0 0; font-family:"Shippori Mincho B1",serif; font-style:italic; font-size:.95rem; color:var(--muted)}
+      .ltb .note{margin:1px 0 0; font-size:.85rem; color:var(--muted)}
+      .ltb .note .jp{color:var(--bord)}
+      .ltb .course{background:var(--card); border:1px solid var(--gold); border-radius:14px; padding:20px 20px 14px; margin-top:20px; box-shadow:var(--shadow)}
+      .ltb .course-head{text-align:center; margin-bottom:10px}
+      .ltb .course-head .fr{font-size:1.45rem; font-weight:800; letter-spacing:.08em; color:var(--blue)}
+      .ltb .course-head .cprice{font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:1.45rem; color:var(--gold); margin-left:.35em}
+      .ltb .course-head .jp{color:var(--bord); font-weight:700}
+      .ltb .course-head .tagline{font-family:"Shippori Mincho B1",serif; letter-spacing:.28em; font-size:.8rem; color:var(--muted); text-transform:uppercase; margin-top:2px}
+      .ltb .course ol, .ltb .course ul{margin:6px 0 10px; padding-left:1.35em}
+      .ltb .course li{padding:4px 0}
+      .ltb .course li .fr{font-size:1.05rem; font-weight:700}
+      .ltb .course li .jp{color:var(--bord); font-size:.92rem}
+      .ltb .course .ou{text-align:center; font-family:"Shippori Mincho B1",serif; letter-spacing:.3em; color:var(--gold); font-size:.85rem; margin:2px 0; list-style:none; margin-left:-1.35em}
+      .ltb .course .cfoot{text-align:center; color:var(--muted); font-size:.88rem; border-top:1px dotted var(--line2); padding-top:9px; margin-top:8px}
+      .ltb .course .cfoot .jp{color:var(--bord)}
+      .ltb table.wtbl{width:100%; border-collapse:collapse; margin:6px 0 4px; font-size:.95rem}
+      .ltb table.wtbl th{font-family:"Shippori Mincho B1",serif; letter-spacing:.08em; font-size:.92rem; color:var(--muted); font-weight:700; text-align:right; padding:4px 6px; border-bottom:1px solid var(--gold)}
+      .ltb table.wtbl th:first-child{text-align:left}
+      .ltb table.wtbl td{padding:8px 6px; border-bottom:1px dotted var(--line2); vertical-align:baseline}
+      .ltb table.wtbl td.p{text-align:right; font-family:"Shippori Mincho B1",serif; font-weight:800; font-size:1.05rem; color:var(--blue); white-space:nowrap; width:3.6em}
+      .ltb table.wtbl .fr{font-size:1.03rem; font-weight:700}
+      .ltb table.wtbl .jp{color:var(--bord); font-size:.9rem}
+      .ltb table.wtbl tr:last-child td{border-bottom:none}
+
       footer{margin-top:56px; border-top:2px solid var(--ink); padding-top:16px; font-size:.82rem; color:var(--muted)}
       footer p{margin:.5em 0}
     </style>
@@ -283,11 +343,11 @@
       <div class="route" aria-label="旅程の経路">
         <span>名古屋 <b>自家用車</b></span><span>関西空港 <b>KIX</b></span><span>台北 <b>TPE</b></span><span>パリ <b>CDG</b></span><span>リヨン <b>TGV</b></span><span>パリ <b>TGV</b></span><span>台北 <b>TPE</b></span><span>関西空港 <b>KIX</b></span><span>名古屋 <b>自家用車</b></span>
       </div>
-      <p class="updated">最終更新: 2026年12月8日</p>
+      <p class="updated">最終更新: 2026年12月10日</p>
 
       <nav class="toc" aria-label="目次">
         <div class="row">
-          <a href="#itinerary">日程</a><a href="#lyon-food">リヨン食べ歩き</a><a href="#map-lyon">リヨン地図</a><a href="#map-paris">パリ地図</a><a href="#paris-markets">パリ市場食べ歩き</a><a href="#reviews">口コミ評価</a><a href="#hotels">ホテル</a><a href="#transport">交通・TGV</a><a href="#tickets">切符の買い方</a><a href="#costs">費用</a><a href="#manners">マナー</a><a href="#checklist">チェックリスト</a><a href="#links">公式リンク</a><a href="#contacts">連絡先</a>
+          <a href="#itinerary">日程</a><a href="#lyon-food">リヨン食べ歩き</a><a href="#map-lyon">リヨン地図</a><a href="#map-paris">パリ地図</a><a href="#paris-markets">パリ市場食べ歩き</a><a href="#reviews">口コミ評価</a><a href="#hotels">ホテル</a><a href="#transport">交通・TGV</a><a href="#tickets">切符の買い方</a><a href="#costs">費用</a><a href="#manners">マナー</a><a href="#checklist">チェックリスト</a><a href="#links">公式リンク</a><a href="#contacts">連絡先</a><a href="#train-bleu-menu">トラン・ブルー メニュー</a>
         </div>
       </nav>
 
@@ -424,7 +484,7 @@
           <div class="day-body">
             <div class="slot"><div class="t">終日</div><div class="b"><p>ルーヴル・オルセーをはじめ主要美術館は元日休館のため、街歩き中心のゆったりした一日に。ホテルがガール・ド・リヨン側のため、今回はセーヌ左岸を東から西へ歩く順でご案内します。</p></div></div>
             <div class="slot"><div class="t">午前</div><div class="b"><p>ホテルからセーヌ河岸沿いを歩いてシテ島へ(バスチーユ・マレ経由で徒歩25分ほど)。<a href="https://www.notredamedeparis.fr/en/visit/" target="_blank" rel="noopener">ノートルダム大聖堂</a><span class="pin p">P1</span><a href="https://www.google.com/maps/search/?api=1&query=Cath%C3%A9drale%20Notre-Dame%20de%20Paris%20Paris" target="_blank" rel="noopener">Map↗</a>は外観を眺めます。シテ島の東隣、サン・ルイ島の<a href="https://berthillon.fr/" target="_blank" rel="noopener">Berthillon(ベルティヨン)</a><span class="pin">23</span><a href="https://www.google.com/maps/search/?api=1&query=Berthillon%2029%20Rue%20Saint-Louis%20en%20l%27Ile%20Paris" target="_blank" rel="noopener">Map↗</a>でアイスのひと休みも一案です(月・火休み。1/1は金曜ですが、年末年始の営業時間は要確認)。12時半ごろまでに、徒歩かメトロでGare de Lyon(ガール・ド・リヨン)駅へ戻ります。</p></div></div>
-            <div class="slot"><div class="t">13:00</div><div class="b"><p>昼食は<a href="https://www.le-train-bleu.com/en/" target="_blank" rel="noopener"><strong>Le Train Bleu(ル・トラン・ブルー)</strong></a><span class="pin">18</span><a href="https://www.google.com/maps/search/?api=1&query=Le%20Train%20Bleu%20Gare%20de%20Lyon%20Paris" target="_blank" rel="noopener">Map↗</a>に<strong>2名で予約済み</strong>(TheFork)。ホテルと同じGare de Lyon駅の中にあるので、午前の散策から戻ってそのまま向かえます。ベル・エポックの豪華な内装で、料金は主菜55〜74€が目安です。元日の営業と予約時刻は、予約確認メールで前日までに見直しておきましょう。</p><div style="background:var(--gold-soft); border:1px solid var(--gold); border-radius:10px; padding:12px 14px; margin-top:10px"><p style="margin:0 0 6px"><strong>💳 Amexプラチナ特典 — 最大¥20,000キャッシュバック</strong></p><p style="margin:0">この昼食は <strong>Amex Platinum Global Dining Cashback</strong> の対象です。<strong>50%キャッシュバック、上限¥20,000</strong>。2027年1月1日は新しい<strong>A期間（2027年1月1日〜6月30日）</strong>に入るため、上限が新たに¥20,000から使えます（例：¥40,000の食事で¥20,000戻ります）。</p><ul style="margin:8px 0 0; padding-left:1.3em"><li><strong>事前登録必須：</strong>利用前に Amex Offers への登録を済ませてください。</li><li><strong>メタルカード必須：</strong>店頭では必ず<strong>プラチナ（メタルカード）で全額</strong>お支払いください。店頭での割引ではなく、後日カードの利用代金明細にキャッシュバックとして反映されます。</li><li>利用日から30日を超えても明細に確認できない場合は Amex へご連絡ください。</li></ul></div></div></div>
+            <div class="slot"><div class="t">13:00</div><div class="b"><p>昼食は<a href="https://www.le-train-bleu.com/en/" target="_blank" rel="noopener"><strong>Le Train Bleu(ル・トラン・ブルー)</strong></a><span class="pin">18</span><a href="https://www.google.com/maps/search/?api=1&query=Le%20Train%20Bleu%20Gare%20de%20Lyon%20Paris" target="_blank" rel="noopener">Map↗</a>に<strong>2名で予約済み</strong>(TheFork)。ホテルと同じGare de Lyon駅の中にあるので、午前の散策から戻ってそのまま向かえます。ベル・エポックの豪華な内装で、料金は主菜55〜74€が目安です。元日の営業と予約時刻は、予約確認メールで前日までに見直しておきましょう。</p><div style="background:var(--gold-soft); border:1px solid var(--gold); border-radius:10px; padding:12px 14px; margin-top:10px"><p style="margin:0 0 6px"><strong>💳 Amexプラチナ特典 — 最大¥20,000キャッシュバック</strong></p><p style="margin:0">この昼食は <strong>Amex Platinum Global Dining Cashback</strong> の対象です。<strong>50%キャッシュバック、上限¥20,000</strong>。2027年1月1日は新しい<strong>A期間（2027年1月1日〜6月30日）</strong>に入るため、上限が新たに¥20,000から使えます（例：¥40,000の食事で¥20,000戻ります）。</p><ul style="margin:8px 0 0; padding-left:1.3em"><li><strong>事前登録必須：</strong>利用前に Amex Offers への登録を済ませてください。</li><li><strong>メタルカード必須：</strong>店頭では必ず<strong>プラチナ（メタルカード）で全額</strong>お支払いください。店頭での割引ではなく、後日カードの利用代金明細にキャッシュバックとして反映されます。</li><li>利用日から30日を超えても明細に確認できない場合は Amex へご連絡ください。</li></ul></div><div class="btnrow"><a class="btn solid" href="#train-bleu-menu">日本語併記メニュー全文を見る(最終ページ)</a></div></div></div>
             <div class="slot"><div class="t"><span class="tag rec">おすすめ</span></div><div class="b">
               <p><strong>名物は、目の前で切り分けてくれる「ジゴ・ダニョー」(子羊のもも肉のロースト、€47)</strong>です。銀のワゴンで運ばれ、グラタン・ドーフィノワが付きます。2人なら、前菜を1品分け合い、メインは<strong>ジゴ・ダニョー</strong>と、もう1品(魚なら<em>Dos de lieu jaune rôti(ド・ド・リュー・ジョーヌ・ロティ)</em> €42、お肉なら<em>Cœur de filet de bœuf au poivre flambé(クール・ド・フィレ・ド・ブフ・オ・ポワーヴル・フランベ)</em> €48でフランベの演出があります)を頼んで分けるのがおすすめです。前菜は<em>Pâté en croûte de volaille(パテ・アン・クルート・ド・ヴォライユ)</em>(€30)、豪華にいくなら<em>Œufs mimosa, tarama et caviar Osciètre(ウフ・ミモザ、タラマ・エ・キャビア・オシェートル)</em>(€34)が定番です。<strong>デザートは「ババ・ブション」(ラム酒のババ。ブションはコルク栓の意味で、栓の形に焼いたババ。柑橘風味のラム酒とバニラのホイップクリーム付き、€19)</strong>が店の看板で、これは外せません。もう1品は、<em>Soufflé chocolat Guanaja(スフレ・ショコラ・グアナハ)</em>(€19、<strong>スフレは席に着いたらメインより先に注文</strong>)か、<em>Crêpes Suzette(クレープ・シュゼット)</em>(€21、目の前でフランベ)から選べます。</p>
             </div></div>
@@ -1449,6 +1509,816 @@
         <p class="note-src">番号は2026年10月31日時点で、各公式ページ(大使館、外務省、アメリカン・エキスプレス、楽天カード、損保ジャパン、KDDI、Accor、Néméa)を確認した内容です。楽天カードの紛失・盗難の受付は年末年始の扱いが変わることがあるため、出発前に最新のお知らせをご確認ください。</p>
       </section>
 
+      <section id="train-bleu-menu">
+        <div class="sec-head"><span class="en">Le Train Bleu Menu</span><h2>Le Train Bleu メニュー(日本語併記)</h2></div>
+        <p>1月1日13:00に予約済みの <strong>Le Train Bleu(ル・トラン・ブルー)</strong>(パリ・リヨン駅構内)のメニュー全文です。レストランメニュー(2026年1月版)とバーラウンジメニューを収録し、フランス語の各項目の後ろに日本語をボルドー色の( )で併記しました。タブでレストラン/バーラウンジを切り替えられ、料理名・食材での検索もできます。ランチは11:15〜14:30です。</p>
+        <p class="small">なお、1月版メニューの「旅人コース(Menu du Voyageur)」は<strong>56€</strong>です(日程欄に記した秋版カルトの内容・価格とは異なる場合があります)。メニューは季節により変わります。</p>
+        <div class="ltb">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="メニューの切り替え">
+            <button class="tab" id="tb-tab-rest" role="tab" aria-selected="true" aria-controls="tb-panel-rest">レストラン<small>RESTAURANT</small></button>
+            <button class="tab" id="tb-tab-lounge" role="tab" aria-selected="false" aria-controls="tb-panel-lounge">バーラウンジ<small>BAR LOUNGE</small></button>
+          </div>
+          <div class="search">
+            <input type="search" id="tb-q" placeholder="料理名・食材で検索（例：フォアグラ、truffe）" aria-label="メニューを検索" />
+          </div>
+        </div>
+        <p class="noresult" id="tb-noresult">該当する項目がありません。</p>
+
+        <!-- ================= RESTAURANT ================= -->
+        <div id="tb-panel-rest" role="tabpanel" aria-labelledby="tb-tab-rest">
+          <nav class="chips" aria-label="レストランメニューの目次">
+            <a href="#tb-entrees">前菜</a>
+            <a href="#tb-poissons">魚料理</a>
+            <a href="#tb-viandes">肉料理</a>
+            <a href="#tb-salade">サラダ・チーズ</a>
+            <a href="#tb-desserts">デザート</a>
+            <a href="#tb-courses">コース</a>
+            <a href="#tb-enfants">お子様・その他</a>
+          </nav>
+
+          <section class="tbmenu" id="tb-entrees">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES ENTRÉES</h2>
+              <div class="sec-sub"><span class="jp-h">（前菜）</span> <span class="en-h">Starters</span></div>
+            </div>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Pâté en croûte de volaille et foie gras de canard, poires au vin rouge épicé</span> <span class="jp">（鶏と鴨フォアグラのパテ、洋梨の赤ワイン煮添え）</span></span><span class="dots"></span><span class="price">33€</span></div>
+                <p class="en">Fowl and duck foie gras « pâté en croûte », pear poached in spiced red wine</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Pressé de poireaux fondants, vinaigrette aux algues et huile fumée</span> <span class="jp">（柔らかいポロネギのプレッセ、海藻と燻製オイルのソース）</span></span><span class="dots"></span><span class="price">29€</span></div>
+                <p class="en">Tender leek pressé, seaweed and smoked oil vinaigrette</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Langoustines rôties et œuf cuit mollet, mousseline de céleri, émulsion de crustacés</span> <span class="jp">（手長海老のローストと半熟卵、セロリのムース添え）</span></span><span class="dots"></span><span class="price">38€</span></div>
+                <p class="en">Roasted langoustines and organic soft-boiled egg, celery mousseline, shellfish emulsion</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Émincé de noix de Saint-Jacques à crue et truffe noire*, râpé de panais, vinaigrette au Porto réduit</span> <span class="jp">（ホタテの薄切り 黒トリュフ添え、パースニップとポートのソース）</span></span><span class="dots"></span><span class="price">41€</span></div>
+                <p class="en">Thinly sliced raw scallops with black truffle*, grated parsnip and a reduced Port vinaigrette</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Mousse de pigeon et foie gras de canard, figues et raisins, brioche feuilletée aux épices</span> <span class="jp">（ハトとフォアグラのムース、イチジクとブドウ添え）</span></span><span class="dots"></span><span class="price">36€</span></div>
+                <p class="en">Pigeon mousse and duck foie gras, figs and grapes, puff brioche with spices</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tartare de dorade royale, huître creuse, gel de citron, crémeux de butternut et courge acidulée</span> <span class="jp">（真鯛のタルタル、牡蠣とレモンのジュレ添え）</span></span><span class="dots"></span><span class="price">35€</span></div>
+                <p class="en">Sea bream tartare, hollow oyster, lemon gel, creamy butternut squash and tangy squash</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Caviar Osciètre d’Aquitaine de la maison Prunier (30g), blinis et condiments</span> <span class="jp">（プルニエ社のキャビア（30g）とブリニ添え）</span></span><span class="dots"></span><span class="price">98€</span></div>
+                <p class="en">Maison Prunier’s Aquitaine caviar (30g), blinis and condiments</p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Le Végétal <span class="jp-h">（ベジタリアン）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Gnocchis de pommes de terre à la truffe noire*, Beaufort d’Alpage</span> <span class="jp">（じゃがいものニョッキ、黒トリュフとボーフォールチーズ）</span></span><span class="dots"></span><span class="price">34€</span></div>
+                <p class="en">Potato gnocchi with black truffle*, mountain pasture Beaufort cheese</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-poissons">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES POISSONS</h2>
+              <div class="sec-sub"><span class="jp-h">（魚料理）</span> <span class="en-h">Fishes</span></div>
+            </div>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Saint-Jacques rôties à la Dieppoise, moules, champignons et racines d’hiver</span> <span class="jp">（ホタテのディエップ風ロースト、ムール貝と冬の根菜）</span></span><span class="dots"></span><span class="price">49€</span></div>
+                <p class="en">Dieppe-style scallops, mussels, mushrooms and winter roots</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Quenelles de brochet, sauce Newburgh, riz basmati grillé</span> <span class="jp">（カワカマスのクネル、ニューバーグソースと焼きバスマティライス）</span></span><span class="dots"></span><span class="price">36€</span></div>
+                <p class="en">Pike quenelle, Newburgh sauce, toasted basmati rice</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Pointes de filet de Saint-Pierre à la plancha, barigoule d’artichauts à l’anguille fumée, jeunes poireaux, beurre de cresson</span> <span class="jp">（マトウダイの鉄板焼き、アーティチョークと燻製ウナギ、クレソンバター）</span></span><span class="dots"></span><span class="price">52€</span></div>
+                <p class="en">Roasted John Dory fillets, artichoke barigoule with smoked eel, baby leeks, watercress butter</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Turbot entier, tombée d’épinards et beurre blanc</span> <span class="jp">（ターボット丸ごとグリル、ほうれん草とブールブランソース）</span></span><span class="dots"></span><span class="price">135€</span></div>
+                <p class="en">Grilled turbot, beurre blanc, spinach</p>
+                <p class="note">À partager pour 2 personnes – selon arrivage <span class="jp">（2人分・入荷状況による）</span></p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-viandes">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES VIANDES</h2>
+              <div class="sec-sub"><span class="jp-h">（肉料理）</span> <span class="en-h">Meats</span></div>
+            </div>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Gigot d’agneau de nos régions rôti, servi à la voiture de tranche, gratin dauphinois façon « Michel Rostang »</span> <span class="jp">（仔羊モモ肉のロースト、ポテトグラタン添え）</span></span><span class="dots"></span><span class="price">47€</span></div>
+                <p class="en">Roast leg of local lamb, served at your table from the carving trolley, Michel Rostang’s potato gratin dauphinois</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tartare de bœuf à votre goût, frites maison et salade de jeunes pousses</span> <span class="jp">（牛肉のタルタル、自家製フライと若芽サラダ）</span></span><span class="dots"></span><span class="price">38€</span></div>
+                <p class="en">Beef tartare, seasoned to your taste, home-made chips and baby leaf salad</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Suprême de volaille fermière façon « Cordon bleu », jambon Prince de Paris et Comté, pomme purée</span> <span class="jp">（地鶏のコルドンブルー風、ハムとコンテチーズ、ポテトピューレ）</span></span><span class="dots"></span><span class="price">41€</span></div>
+                <p class="en">“Cordon bleu”, potato purée, free-range poultry, Prince de Paris ham and Comté cheese</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Filet de bœuf à la casserole, flambé sous vos yeux, sauce au poivre, pommes Darphin au persil simple</span> <span class="jp">（牛フィレのフランベ、胡椒ソースとポテトガレット）</span></span><span class="dots"></span><span class="price">48€</span></div>
+                <p class="en">Beef fillet casserole, flambéed before your eyes, with pepper sauce and simple parsley darphin potatoes</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Pot au feu de veau à la truffe noire*, légumes d’hiver au bouillon corsé</span> <span class="jp">（仔牛のポトフ 黒トリュフ風味、冬野菜と濃厚ブイヨン）</span></span><span class="dots"></span><span class="price">45€</span></div>
+                <p class="en">Veal pot-au-feu with black truffle*, winter vegetables in a rich broth</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-salade">
+            <div class="msec-head">
+              <h2 class="sec-fr">LA SALADE ET LES FROMAGES</h2>
+              <div class="sec-sub"><span class="jp-h">（サラダとチーズ）</span> <span class="en-h">Salad &amp; Cheeses</span></div>
+            </div>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Salade de jeunes pousses assaisonnée à votre goût (huile d’olive des Baux de Provence, vinaigre de Xérès ou vinaigre balsamique, abricots secs, noix et noisettes)</span> <span class="jp">（若芽サラダ、お好みのドレッシングで）</span></span><span class="dots"></span><span class="price">13€</span></div>
+                <p class="en">Baby leaf salad, dressed to your taste (Baux de Provence olive oil, sherry vinegar or balsamic vinegar, dried apricots, walnuts and hazelnuts)</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Plateau de fromages affinés de nos régions</span> <span class="jp">（地元の熟成チーズ盛り合わせ）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Platter of local mature cheeses</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-desserts">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES DESSERTS</h2>
+              <div class="sec-sub"><span class="jp-h">（デザート）</span> <span class="en-h">Desserts</span></div>
+            </div>
+            <p class="sec-note">デザートは全品 19€</p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（ババ・オ・ラム、柑橘風味ラムとバニラホイップ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Neapolitan rum baba, citrus-infused rum, vanilla whipped cream</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Ganache moelleuse au chocolat « Guanaja », sablé cacao, noisettes caramélisées</span> <span class="jp">（チョコレートガナッシュとキャラメルヘーゼルナッツ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Soft Guanaja chocolate ganache, cocoa shortbread, caramelized hazelnuts</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Soufflé chaud aux kumquats, sorbet kalamansi-estragon</span> <span class="jp">（金柑の温かいスフレ、カラマンシーとタラゴンのソルベ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Warm kumquat soufflé, kalamansi-tarragon sorbet</p>
+                <p class="note">À commander en début de repas <span class="jp">（食事の最初に注文を）</span></p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Poire au vin d’épices, pain d’épices croustillant et crémeux vanille</span> <span class="jp">（洋梨のスパイスワイン煮、バニラクリーム添え）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Spiced wine-poached pear, crispy gingerbread and vanilla cream</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Mont blanc, marrons confits, parfum de whisky tourbé</span> <span class="jp">（モンブラン、栗のコンフィとピートウイスキーの香り）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Mont Blanc, candied chestnuts with a hint of peaty whisky</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Pressé de pommes, crème brûlée à la vanille de Madagascar, glace au lait ribot</span> <span class="jp">（リンゴのプレッセとバニラのクレームブリュレ、バターミルクアイス）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Pressed apples, Madagascar vanilla crème brûlée, buttermilk ice cream</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Crêpes Suzette flambées au Grand Marnier</span> <span class="jp">（クレープシュゼット、グランマルニエのフランベ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Crêpes Suzette flambéed with Grand Marnier</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Café ou Thé gourmand</span> <span class="jp">（カフェか紅茶のグルマン、小菓子付き）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Tea or Coffee ‘gourmand’, served with petit fours</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-courses">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES MENUS</h2>
+              <div class="sec-sub"><span class="jp-h">（コースメニュー）</span> <span class="en-h">Set Menus</span></div>
+            </div>
+
+            <article class="course item">
+              <div class="course-head">
+                <span class="fr">LE MENU PLM</span><span class="cprice">78€</span><br />
+                <span class="jp">（PLMコース）</span>
+                <div class="tagline">Paris Lyon Méditerranée</div>
+              </div>
+              <ul>
+                <li><span class="fr">Pâté en croûte de volaille et foie gras de canard, poires au vin rouge épicé</span> <span class="jp">（鶏と鴨フォアグラのパテ、洋梨の赤ワイン煮）</span></li>
+                <li class="ou">OU / OR</li>
+                <li><span class="fr">Tartare de dorade royale, huître creuse, gel de citron, crémeux de butternut et courge acidulée</span> <span class="jp">（真鯛のタルタル、牡蠣とレモンのジュレ）</span></li>
+                <li><span class="fr">Quenelles de brochet, sauce Newburgh, riz basmati grillé</span> <span class="jp">（カワカマスのクネル、ニューバーグソース）</span></li>
+                <li class="ou">OU / OR</li>
+                <li><span class="fr">« Cordon bleu », pomme purée, volaille fermière, jambon Prince de Paris et Comté</span> <span class="jp">（コルドンブルー、ポテトピューレ、地鶏とハム、コンテ）</span></li>
+                <li><span class="fr">Sélection de fromages affinés de nos régions</span> <span class="jp">（熟成チーズのセレクション）</span></li>
+                <li class="ou">OU / OR</li>
+                <li><span class="fr">Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（ババ・オ・ラム、バニラホイップ添え）</span></li>
+                <li class="ou">OU / OR</li>
+                <li><span class="fr">Suggestion de dessert du moment</span> <span class="jp">（本日のデザート）</span></li>
+              </ul>
+              <p class="cfoot">Boissons non comprises <span class="jp">（ドリンク別料金）</span></p>
+            </article>
+
+            <article class="course item">
+              <div class="course-head">
+                <span class="fr">LE MENU DU VOYAGEUR</span><span class="cprice">56€</span><br />
+                <span class="jp">（旅人コース）</span>
+              </div>
+              <ul>
+                <li><span class="fr">Gigot d’agneau de nos régions rôti, servi à la voiture de tranche, gratin dauphinois façon « Michel Rostang »</span> <span class="jp">（仔羊モモ肉のロースト、ポテトグラタン）</span></li>
+                <li><span class="fr">Millefeuille vanille et pommes caramélisées</span> <span class="jp">（バニラミルフィーユとキャラメリゼしたリンゴ）</span></li>
+              </ul>
+              <p class="cfoot">Servi en 45 minutes – Boissons non comprises <span class="jp">（45分で提供・ドリンク別）</span>／ *Menu proposé pour un maximum de 12 personnes <span class="jp">（最大12名まで）</span></p>
+            </article>
+
+            <article class="course item">
+              <div class="course-head">
+                <span class="fr">LE MENU DU TRAIN BLEU</span><span class="cprice">120€</span><br />
+                <span class="jp">（ル・トラン・ブルー コース）</span>
+              </div>
+              <ol>
+                <li><span class="fr">Gnocchis de pommes de terre à la truffe noire*, Beaufort d’Alpage</span> <span class="jp">（ニョッキ、黒トリュフとボーフォール）</span></li>
+                <li><span class="fr">Mousse de pigeon et foie gras de canard, figues et raisins, brioche feuilletée aux épices</span> <span class="jp">（ハトとフォアグラのムース）</span></li>
+                <li><span class="fr">Pointes de filet de Saint-Pierre rôties, barigoule d’artichauts à l’anguille fumée, jeunes poireaux et beurre de cresson</span> <span class="jp">（マトウダイのロースト、アーティチョークと燻製ウナギ）</span></li>
+                <li><span class="fr">Sorbet kalamansi-estragon et vodka</span> <span class="jp">（カラマンシーとタラゴンのソルベ、ウォッカ）</span></li>
+                <li><span class="fr">Filet de bœuf, sauce au poivre, pommes Darphin au persil simple</span> <span class="jp">（牛フィレ、胡椒ソースとダルファンポテト）</span></li>
+                <li><span class="fr">Sélection de fromages affinés de nos régions</span> <span class="jp">（熟成チーズのセレクション）</span></li>
+                <li><span class="fr">Poire au vin d’épices, pain d’épices croustillant et crémeux vanille</span> <span class="jp">（洋梨のスパイスワイン煮）</span></li>
+              </ol>
+              <p class="cfoot">Servi pour l’ensemble de la table, au déjeuner jusqu’à 14h et au dîner jusqu’à 22h – boissons non comprises <span class="jp">（テーブル全員分、ランチ14時・ディナー22時まで／ドリンク別）</span></p>
+            </article>
+
+            <article class="course item">
+              <div class="course-head">
+                <span class="fr">ACCORD METS ET VINS</span><span class="cprice">42€</span><br />
+                <span class="jp">（ワインペアリング）</span>
+                <div class="tagline">3 verres (15cl)</div>
+              </div>
+              <ul>
+                <li><span class="fr">Blanc – AOC Pouilly Fumé, Serge Dagueneau &amp; filles</span> <span class="jp">（白・プイィ・フュメ）</span></li>
+                <li><span class="fr">Blanc – AOC Chablis, Domaine Oliveira Lecestre</span> <span class="jp">（白・シャブリ）</span></li>
+                <li><span class="fr">Rouge – AOC Haut Médoc, Château Victoria</span> <span class="jp">（赤・オー・メドック）</span></li>
+              </ul>
+              <p class="cfoot">Servi uniquement avec le Menu du Train Bleu – Par personne <span class="jp">（上記コース専用・1名料金）</span></p>
+            </article>
+          </section>
+
+          <section class="tbmenu" id="tb-enfants">
+            <div class="msec-head">
+              <h2 class="sec-fr">LE MENU DES ENFANTS</h2>
+              <div class="sec-sub"><span class="jp-h">（お子様コース）</span> <span class="en-h">Children’s Menu</span></div>
+            </div>
+            <article class="course item">
+              <div class="course-head">
+                <span class="fr">MENU DES ENFANTS</span><span class="cprice">29€</span><br />
+                <span class="jp">（お子様コース）</span>
+                <div class="tagline">Jusqu’à 10 ans （10歳まで）</div>
+              </div>
+              <p class="note" style="text-align:center">Plat au choix parmi la sélection suivante, en portion adaptée pour les enfants <span class="jp">（下記から選べる子ども用ポーション）</span></p>
+              <ul>
+                <li><span class="fr">Quenelles de brochet, riz Basmati grillé</span> <span class="jp">（カワカマスのクネル、焼きバスマティライス）</span></li>
+                <li><span class="fr">Saint-Pierre rôti, barigoule d’artichauts</span> <span class="jp">（マトウダイのロースト、アーティチョークのバリグール）</span></li>
+                <li><span class="fr">Tartare de bœuf, frites maison</span> <span class="jp">（牛肉のタルタル、自家製フライ）</span></li>
+                <li><span class="fr">Gigot d’agneau, gratin dauphinois</span> <span class="jp">（仔羊モモ肉、ポテトグラタン）</span></li>
+                <li><span class="fr">« Cordon bleu », frites maison</span> <span class="jp">（コルドンブルー、自家製フライ）</span></li>
+                <li><span class="fr">Charlotte poire chocolat</span> OU <span class="fr">Assiette de glaces ou sorbets</span> <span class="jp">（洋梨とチョコのシャルロット、またはアイス盛り合わせ）</span></li>
+                <li><span class="fr">Jus de fruits (20cl) OU Soda (25cl) OU Eau minérale (50cl)</span> <span class="jp">（フルーツジュース、ソーダ、またはミネラルウォーター）</span></li>
+              </ul>
+            </article>
+
+            <h3 class="subhead">Macaron Train Bleu <span class="jp-h">（マカロン・トラン・ブルー）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Citron de Menton et Lavande de Provence</span> <span class="jp">（マントンのレモンとプロヴァンスのラベンダー）</span></span><span class="dots"></span><span class="price">×2 6,60€ · ×4 13,20€</span></div>
+                <p class="en">Menton lemon and lavender from Provence</p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Cafés et les Thés <span class="jp-h">（コーヒーと紅茶）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Café « Finca El Platanillo »</span> <span class="jp">（コーヒー豆の銘柄）</span></span><span class="dots"></span><span class="price">7€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Décaféiné</span> <span class="jp">（カフェインレス）</span></span><span class="dots"></span><span class="price">7€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Les Thés &amp; Infusions (Mariage Frères)</span> <span class="jp">（紅茶とハーブティー、マリアージュ・フレール）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
+                <p class="en">Casablanca, Fuji-yama, Darjeeling, Earl Grey — Verveine citronnée, Camomille, Tilleul</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- ================= BAR LOUNGE ================= -->
+        <div id="tb-panel-lounge" role="tabpanel" aria-labelledby="tb-tab-lounge" class="hidden">
+          <nav class="chips" aria-label="バーラウンジメニューの目次">
+            <a href="#tb-pouce">軽食</a>
+            <a href="#tb-l-desserts">デザート</a>
+            <a href="#tb-chaudes">温かい飲み物</a>
+            <a href="#tb-vins">グラスワイン</a>
+            <a href="#tb-champagnes">シャンパーニュ</a>
+            <a href="#tb-fraiches">冷たい飲み物</a>
+            <a href="#tb-cocktails">カクテル</a>
+            <a href="#tb-spiritueux">スピリッツ・ビール</a>
+          </nav>
+
+          <section class="tbmenu" id="tb-pouce">
+            <div class="msec-head">
+              <h2 class="sec-fr">SUR LE POUCE</h2>
+              <div class="sec-sub"><span class="jp-h">（軽食メニュー）</span> <span class="en-h">On the go · Sweet / Salted</span></div>
+            </div>
+            <p class="sec-note">Uniquement servi de 11h30 à 22h <span style="color:var(--bord)">（11:30〜22:00のみ提供）</span></p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Salade Caesar — Salade croquante, volaille, parmesan, sauce anchoïade</span> <span class="jp">（シーザーサラダ）</span></span><span class="dots"></span><span class="price">25€</span></div>
+                <p class="en">Caesar salad: crispy salad, chicken, Parmesan cheese, anchovy sauce</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Croque-Monsieur en roll, jambon blanc « Prince de Paris »</span> <span class="jp">（クロックムッシュ）</span></span><span class="dots"></span><span class="price">25€</span></div>
+                <p class="en">Croque-Monsieur roll-ups with “Prince de Paris” deli ham</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Club sandwich — poulet, bacon, laitue, tomate, œuf dur, chips maison</span> <span class="jp">（クラブサンドイッチ）</span></span><span class="dots"></span><span class="price">28€</span></div>
+                <p class="en">Club sandwich: chicken, bacon, lettuce, tomato, hard-boiled egg, homemade potato chips</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Parmentier d’agneau confit, salade de jeunes pousses</span> <span class="jp">（仔羊のパルマンティエ）</span></span><span class="dots"></span><span class="price">30€</span></div>
+                <p class="en">Minced lamb topped with mashed potatoes, baby leaf salad</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tartine avocat et œuf mollet, pain aux céréales, graines de chia</span> <span class="jp">（アボカドトーストと半熟卵）</span></span><span class="dots"></span><span class="price">20€</span></div>
+                <p class="en">Avocado toast with a soft boiled egg, toasted sourdough bread, chia seeds</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tartare de bœuf de Salers assaisonné, sauce tomate et soja, huile de sésame, frites maison</span> <span class="jp">（サレール牛のタルタル）</span></span><span class="dots"></span><span class="price">34€</span></div>
+                <p class="en">Salers beef tartare seasoned with soy and tomato sauce, sesame oil, homemade fries</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Pâté en croûte de campagne, chutney de prunes et amandes</span> <span class="jp">（田舎風パテ・アン・クルート）</span></span><span class="dots"></span><span class="price">32€</span></div>
+                <p class="en">Pâté en croûte de campagne, plum and almond chutney</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Planche de charcuteries — Jambon Ibérique, saucisson Bellota, rillettes de canard, rosette de Lyon</span> <span class="jp">（シャルキュトリー盛り合わせ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Charcuterie board: Iberian ham, Bellota sausage, duck rillettes, “Rosette de Lyon” salami</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Saumon fumé, crème aigrelette aux herbes</span> <span class="jp">（スモークサーモン）</span></span><span class="dots"></span><span class="price">29€</span></div>
+                <p class="en">Smoked salmon, acidulous cream with herbs</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Planche de fromages affinés de nos régions</span> <span class="jp">（熟成チーズの盛り合わせ）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Selection of matured cheeses from our regions</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Caviar Osciètre d’Aquitaine de la Maison Prunier 30g, blinis et condiments</span> <span class="jp">（キャビアとブリニ）</span></span><span class="dots"></span><span class="price">95€</span></div>
+                <p class="en">Maison Prunier’s Aquitaine Osciètre caviar, blinis and seasonings</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-l-desserts">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES DESSERTS &amp; PÂTISSERIES</h2>
+              <div class="sec-sub"><span class="jp-h">（デザートとペイストリー）</span> <span class="en-h">Desserts &amp; Pastries</span></div>
+            </div>
+            <p class="sec-note">デザート・アイスクリームクープは全品 19€</p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（ババ・オ・ラム、バニラホイップ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Neapolitan rum baba, citrus-infused rum, vanilla whipped cream</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Opéra</span> <span class="jp">（オペラ、チョコとコーヒーのケーキ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Chocolate and coffee cake</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tropézienne aux framboises et fleur d’oranger</span> <span class="jp">（トロペジエンヌ、ラズベリーとオレンジの花）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Tropezian tart with raspberry and orange blossom</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tarte au citron yuzu meringuée</span> <span class="jp">（ゆずレモンのメレンゲタルト）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Yuzu lemon pie topped with meringue</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Mille-feuille praliné</span> <span class="jp">（プラリネのミルフィーユ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Praline custard slice</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Salade de fruits rouges et crème fouettée vanillée</span> <span class="jp">（赤い果物のサラダ、バニラホイップ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Red fruit salad with vanilla whipped cream</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Fraisier</span> <span class="jp">（フレジエ、いちごのケーキ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Strawberry cake</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Le gourmand du Train Bleu, café ou thé accompagné de ses mignardises</span> <span class="jp">（カフェか紅茶と小菓子のセット）</span></span><span class="dots"></span><span class="price">19€</span></div>
+                <p class="en">Coffee or tea with petits fours</p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Coupes Glacées <span class="jp-h">（アイスクリームサンデー）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Chocolat liégeois</span> <span class="jp">（ショコラ・リエジョワ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Café liégeois</span> <span class="jp">（カフェ・リエジョワ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Coupe glacée aux fruits rouges</span> <span class="jp">（赤い果物のアイスクリームクープ）</span></span><span class="dots"></span><span class="price">19€</span></div>
+              </li>
+            </ul>
+
+            <article class="course item">
+              <div class="course-head">
+                <span class="fr">LA BOX DU VOYAGEUR</span><span class="cprice">39€</span><br />
+                <span class="jp">（旅人のボックス）</span>
+                <div class="tagline">The Traveller’s Box</div>
+              </div>
+              <p class="cfoot" style="border-top:none; margin-top:0; padding-top:0">
+                ENTRÉE + PLAT + DESSERT <span class="jp">（前菜＋メイン＋デザート）</span>／ À emporter uniquement <span class="jp">（テイクアウトのみ）</span><br />
+                Demandez à nos équipes notre sélection du jour <span class="jp">（本日のセレクションはスタッフまで）</span><br />
+                Se déguste froide, accompagnée de pain, serviettes et assaisonnement <span class="jp">（冷たいまま、パンと調味料付き）</span>／ Boissons non comprises <span class="jp">（ドリンク別料金）</span>
+              </p>
+            </article>
+          </section>
+
+          <section class="tbmenu" id="tb-chaudes">
+            <div class="msec-head">
+              <h2 class="sec-fr">BOISSONS CHAUDES</h2>
+              <div class="sec-sub"><span class="jp-h">（温かい飲み物）</span> <span class="en-h">Hot Drinks</span></div>
+            </div>
+
+            <h3 class="subhead">Les Cafés <span class="jp-h">（コーヒー）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Café « Finca El Platanillo »</span> <span class="jp">（コーヒー、フィンカ・エル・プラタニージョ）</span></span><span class="dots"></span><span class="price">7€</span></div>
+                <p class="note">グアテマラ・サンマルコス高原（標高1,450m）産、挽きたての100%アラビカ豆</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Double café « Finca El Platanillo »</span> <span class="jp">（ダブルコーヒー）</span></span><span class="dots"></span><span class="price">10€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Décaféiné</span> <span class="jp">（カフェインレス）</span></span><span class="dots"></span><span class="price">7€</span></div>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Recettes Gourmandes <span class="jp-h">（コーヒーアレンジ）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Douceur Café Chocolat — mélange d’un espresso et de chocolat surmonté de mousse de lait</span> <span class="jp">（カフェショコラ）</span></span><span class="dots"></span><span class="price">9,50€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Café viennois</span> <span class="jp">（ウインナーコーヒー）</span></span><span class="dots"></span><span class="price">9€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Cappuccino</span> <span class="jp">（カプチーノ）</span></span><span class="dots"></span><span class="price">8,50€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Latte macchiato</span> <span class="jp">（ラテマキアート）</span></span><span class="dots"></span><span class="price">8,50€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Café crème</span> <span class="jp">（カフェクレーム）</span></span><span class="dots"></span><span class="price">8,50€</span></div>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Chocolats <span class="jp-h">（ホットチョコレート類）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Chocolat chaud</span></span><span class="dots"></span><span class="price">11€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Chocolat viennois</span> <span class="jp">（ウインナーチョコレート）</span></span><span class="dots"></span><span class="price">11,50€</span></div>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Thés &amp; Infusions <span class="jp-h">（紅茶とハーブティー）</span></h3>
+            <p class="sec-note" style="text-align:left">Mariage Frères <span style="color:var(--bord)">（マリアージュ・フレール）</span></p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Les Thés Noirs</span> <span class="jp">（紅茶、ブラックティー）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
+                <p class="en">Marco Polo · Earl Grey Impérial · Darjeeling Himalaya™ · Sultane (thé de Ceylan) · French Breakfast Tea®</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Les Thés Verts</span> <span class="jp">（緑茶）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
+                <p class="en">Fuji-Yama · Casablanca · Thé sur le Nil · Thé à l’Opéra · Jasmin Mandarin</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Rouge Bourbon — rooibos rouge, naturellement sans théine, à la vanille</span> <span class="jp">（ルイボス、バニラ風味・カフェインフリー）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Blanc &amp; Rose — thé blanc aux boutons de rose</span> <span class="jp">（白茶、バラのつぼみ）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Infusions</span> <span class="jp">（ハーブティー）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
+                <p class="en">Tilla Argentea (tilleul) · Verbena Citrodora (verveine citronnée) · Chamomilla (camomille) · Thymus Citriodorus (citron de Menton)</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-vins">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES VINS AU VERRE</h2>
+              <div class="sec-sub"><span class="jp-h">（グラスワイン）</span> <span class="en-h">Wines by the Glass</span></div>
+            </div>
+
+            <h3 class="subhead">Blanc <span class="jp-h">（白）</span></h3>
+            <table class="wtbl">
+              <tr><th>White</th><th>15cl</th><th>20cl</th></tr>
+              <tr class="item"><td><span class="fr">AOC Côte Chalonnaise Millebuis, Vignerons de Buxy</span> <span class="jp">（シャロネーズ）</span></td><td class="p">15€</td><td class="p">19€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Chablis, Domaine Oliveira Lecestre</span> <span class="jp">（シャブリ）</span></td><td class="p">19€</td><td class="p">25€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Pessac-Léognan, Château Tour Léognan</span> <span class="jp">（ペサック・レオニャン）</span></td><td class="p">15€</td><td class="p">18€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Chablis 1er Cru Essence des Climats, Domaine Laroche</span> <span class="jp">（シャブリ1級畑）</span></td><td class="p">21€</td><td class="p">27€</td></tr>
+            </table>
+
+            <h3 class="subhead">Rouge <span class="jp-h">（赤）</span></h3>
+            <table class="wtbl">
+              <tr><th>Red</th><th>15cl</th><th>20cl</th></tr>
+              <tr class="item"><td><span class="fr">AOC Blaye Côtes de Bordeaux, Château Gazin Montaigu</span> <span class="jp">（ブライ（ボルドー））</span></td><td class="p">13€</td><td class="p">16€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Médoc, Château Patache d’Aux Cru Bourgeois</span> <span class="jp">（メドック）</span></td><td class="p">18€</td><td class="p">24€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Crozes-Hermitage Cuvée L, Domaine Combier</span> <span class="jp">（クローズ・エルミタージュ）</span></td><td class="p">19€</td><td class="p">24€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Saumur Champigny, Thierry Germain, Domaine des Roches Neuves</span> <span class="jp">（ソミュール・シャンピニー）</span></td><td class="p">14€</td><td class="p">18€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Aloxe Corton, Manuel Olivier, 1er cru les Fournières</span> <span class="jp">（アロース・コルトン）</span></td><td class="p">25€</td><td class="p">30€</td></tr>
+            </table>
+
+            <h3 class="subhead">Rosé <span class="jp-h">（ロゼ）</span></h3>
+            <table class="wtbl">
+              <tr><th>Rosé</th><th>15cl</th><th>20cl</th></tr>
+              <tr class="item"><td><span class="fr">AOP Côtes de Provence Minuty Prestige</span> <span class="jp">（プロヴァンス）</span></td><td class="p">15€</td><td class="p">20€</td></tr>
+              <tr class="item"><td><span class="fr">AOC Bandol, Domaine Ott Ramassan</span> <span class="jp">（バンドール）</span></td><td class="p">21€</td><td class="p">27€</td></tr>
+            </table>
+          </section>
+
+          <section class="tbmenu" id="tb-champagnes">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES CHAMPAGNES</h2>
+              <div class="sec-sub"><span class="jp-h">（シャンパーニュ）</span> <span class="en-h">Champagnes</span></div>
+            </div>
+            <table class="wtbl">
+              <tr><th>Champagne</th><th>17cl</th><th>37,5cl</th><th>75cl</th></tr>
+              <tr class="item"><td><span class="fr">Collet Brut</span> <span class="jp">（コレ・ブリュット）</span></td><td class="p">22€</td><td class="p">46€</td><td class="p">90€</td></tr>
+              <tr class="item"><td><span class="fr">Collet rosé</span> <span class="jp">（コレ・ロゼ）</span></td><td class="p">25€</td><td class="p">–</td><td class="p">95€</td></tr>
+              <tr class="item"><td><span class="fr">Bollinger Brut cuvée spéciale</span> <span class="jp">（ボランジェ・ブリュット）</span></td><td class="p">26€</td><td class="p">–</td><td class="p">98€</td></tr>
+              <tr class="item"><td><span class="fr">Ruinart Blanc de Blancs</span> <span class="jp">（リュイナール）</span></td><td class="p">–</td><td class="p">–</td><td class="p">130€</td></tr>
+              <tr class="item"><td><span class="fr">Kir Royal</span> <span class="jp">（キール・ロワイヤル）</span></td><td class="p">20€</td><td class="p">–</td><td class="p">–</td></tr>
+              <tr class="item"><td><span class="fr">Veuve Clicquot</span> <span class="jp">（ヴーヴ・クリコ）</span></td><td class="p">–</td><td class="p">–</td><td class="p">106€</td></tr>
+            </table>
+
+            <h3 class="subhead">Les Apéritifs <span class="jp-h">（アペリティフ、一律9ユーロ）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Prosecco – 17cl</span> <span class="jp">（プロセッコ）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Kir du Chanoine, Cardinal – 12cl</span> <span class="jp">（キール）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Pineau blanc ou rouge – 9cl</span> <span class="jp">（ピノー、白か赤）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Muscat de Beaumes de Venise – 9cl</span> <span class="jp">（ミュスカ、甘口白）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Ricard, Pastis – 4cl</span> <span class="jp">（リカール、パスティス）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Suze – 9cl</span> <span class="jp">（スーズ）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Campari – 9cl</span> <span class="jp">（カンパリ）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Porto blanc ou rouge – 9cl</span> <span class="jp">（ポートワイン、白か赤）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Martini Rosso, Martini Bianco – 9cl</span> <span class="jp">（マルティーニ）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Cidre – 33cl</span> <span class="jp">（シードル）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-fraiches">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES BOISSONS FRAÎCHES</h2>
+              <div class="sec-sub"><span class="jp-h">（冷たい飲み物）</span> <span class="en-h">Cold Drinks</span></div>
+            </div>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Schweppes Héritage Ginger Ale – 20cl</span> <span class="jp">（ジンジャーエール）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Schweppes Héritage Tonic Originale – 25cl</span> <span class="jp">（トニック）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Orangina / Schweppes Agrum’ – 25cl</span> <span class="jp">（オランジーナ）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Pepsi / Pepsi Zéro Sucres – 33cl</span> <span class="jp">（ペプシ）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Lorina limonade artisanale – 33cl</span> <span class="jp">（レモネード）</span></span><span class="dots"></span><span class="price">9,50€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">San Bitter – 10cl</span> <span class="jp">（サンビター、ノンアルコール）</span></span><span class="dots"></span><span class="price">8,50€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Thé glacé – 20cl · Pêche / Menthe-citron / Framboise</span> <span class="jp">（アイスティー、桃・ミントレモン・ラズベリー）</span></span><span class="dots"></span><span class="price">10,50€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Les Nectars et Jus de Fruits <span class="jp-h">（ネクターとフルーツジュース）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Jus pressé : Citron (8cl), Orange (18cl), Pamplemousse (18cl)</span> <span class="jp">（搾りたてジュース、レモン・オレンジ・グレープフルーツ）</span></span><span class="dots"></span><span class="price">9€</span></div>
+                <p class="en">Squeezed juice: lemon, orange, grapefruit</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Nectar d’ananas – 20cl</span> <span class="jp">（パイナップルネクター）</span></span><span class="dots"></span><span class="price">9,50€</span></div>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Comptoir Rhodanien – 25cl</span> <span class="jp">（ローヌ産ジュース各種）</span></span><span class="dots"></span><span class="price">9€</span></div>
+                <p class="en">Jus de pomme <span style="color:var(--bord); font-style:normal">（りんご）</span> · Jus de tomate <span style="color:var(--bord); font-style:normal">（トマト）</span> · Jus de raisin <span style="color:var(--bord); font-style:normal">（ぶどう）</span> · Nectar d’abricot <span style="color:var(--bord); font-style:normal">（あんず）</span> · Nectar de fraise <span style="color:var(--bord); font-style:normal">（いちご）</span> · Nectar de pêche <span style="color:var(--bord); font-style:normal">（桃）</span> · Nectar de poire <span style="color:var(--bord); font-style:normal">（洋梨）</span> · Nectar de mangue <span style="color:var(--bord); font-style:normal">（マンゴー）</span> · Nectar de framboise <span style="color:var(--bord); font-style:normal">（ラズベリー）</span></p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Eaux <span class="jp-h">（ミネラルウォーター）</span></h3>
+            <table class="wtbl">
+              <tr><th>Waters</th><th>33cl</th><th>50cl</th><th>75cl</th><th>1L</th></tr>
+              <tr class="item"><td><span class="fr">Evian</span></td><td class="p">–</td><td class="p">8,50€</td><td class="p">–</td><td class="p">11,50€</td></tr>
+              <tr class="item"><td><span class="fr">Badoit verte</span></td><td class="p">–</td><td class="p">8,50€</td><td class="p">–</td><td class="p">11,50€</td></tr>
+              <tr class="item"><td><span class="fr">Badoit rouge</span></td><td class="p">8,50€</td><td class="p">–</td><td class="p">–</td><td class="p">–</td></tr>
+              <tr class="item"><td><span class="fr">Saint-Géron</span></td><td class="p">–</td><td class="p">–</td><td class="p">9€</td><td class="p">–</td></tr>
+            </table>
+          </section>
+
+          <section class="tbmenu" id="tb-cocktails">
+            <div class="msec-head">
+              <h2 class="sec-fr">ALCOOLS ET COCKTAILS</h2>
+              <div class="sec-sub"><span class="jp-h">（アルコールとカクテル）</span> <span class="en-h">Alcohols &amp; Cocktails</span></div>
+            </div>
+
+            <h3 class="subhead">La Sélection du Train Bleu <span class="jp-h">（当店のシグネチャー）</span></h3>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Train Bleu – 9cl</span> <span class="jp">（ウォッカ、ブルーキュラソー、パイナップル）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Vodka Grey Goose, Curaçao bleu, jus d’ananas, citron vert</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Secret Garden – 12cl</span> <span class="jp">（ジン、きゅうり、バジル、プロセッコ）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Gin, concombre, basilic, jus de citron, sirop de myrtille, Top Prosecco</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Inferno Station – 11cl</span> <span class="jp">（ウイスキー、桃リキュール、唐辛子）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Whisky Jameson, jus d’abricot, liqueur de pêche, sirop de piment, jus de citron vert, Magic Velvet</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Le Madras – 10cl</span> <span class="jp">（ラム、シナモンと生姜、りんご）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Rhum blanc infusé à la cannelle et gingembre, jus de pomme, sirop de vanille, jus de citron vert</p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Cocktails <span class="jp-h">（カクテル）</span></h3>
+            <p class="sec-note" style="text-align:left">Servis de 11h30 à 22h <span style="color:var(--bord)">（11:30〜22:00提供）</span>／各16€（French 75のみ18€）</p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Aperol Spritz – 15cl</span> <span class="jp">（アペロール、プロセッコ、炭酸水）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Aperol, Prosecco, eau gazeuse</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Fiorente Spritz – 18cl</span> <span class="jp">（フィオレンテ、プロセッコ、炭酸水）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Fiorente, Prosecco, eau gazeuse</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Americano maison – 12cl</span> <span class="jp">（カンパリ、ベルモット、炭酸水）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Campari, Vermouth Dry, eau gazeuse</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Negroni – 9cl</span> <span class="jp">（カンパリ、ベルモット、ジン）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Campari, Vermouth Dry, Gin</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Mojito – 12cl</span> <span class="jp">（ラム、ミント／黒糖、ライム、炭酸水）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Rhum Havana Club 3 ans, menthe fraîche, sirop de sucre de canne et cassonnade, citron vert frais, eau gazeuse</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Dry Martini – 7cl</span> <span class="jp">（ベルモット、ジン）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Vermouth dry, gin Tanqueray</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Caipi « Rinha » ou « Roska » – 6cl</span> <span class="jp">（カシャーサかウォッカ、ライム、きび糖）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Cachaça ou Vodka Ketel One, dés de citron vert frais, sucre de canne</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Expresso Martini – 7cl</span> <span class="jp">（ウォッカ、カルーア、エスプレッソ、バニラシロップ）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Vodka Grey Goose, liqueur Kahlua, espresso, sirop vanille</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Margarita – 8cl</span> <span class="jp">（テキーラ、コアントロー、ライム果汁）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Tequila Silver Patron, Cointreau, jus de citron vert</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Muscow Mule – 15cl</span> <span class="jp">（ウォッカ、ジンジャービア、ライム果汁）</span></span><span class="dots"></span><span class="price">16€</span></div>
+                <p class="en">Vodka Grey Goose, Ginger beer, jus de citron vert</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">French 75 – 12cl</span> <span class="jp">（ジン、レモン果汁、シャンパーニュ、きび糖）</span></span><span class="dots"></span><span class="price">18€</span></div>
+                <p class="en">Gin Hendrick’s, jus de citron jaune, Champagne, sucre de canne</p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Les Mocktails <span class="jp-h">（モクテル）</span></h3>
+            <p class="sec-note" style="text-align:left">Sans alcool <span style="color:var(--bord)">（ノンアルコール）</span>／各15€</p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Spritz Sans alcool – 18cl</span> <span class="jp">（ノンアル・スプリッツ）</span></span><span class="dots"></span><span class="price">15€</span></div>
+                <p class="en">Orange Spritz Bitter, Martini vibrante, eau gazeuse, vin pétillant désalcoolisé, Kumquat</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Virgin Mule – 14cl</span> <span class="jp">（ノンアルスピリッツ、ジンジャービア、ライム）</span></span><span class="dots"></span><span class="price">15€</span></div>
+                <p class="en">Spiritueux sans alcool, Ginger beer, jus de citron vert</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Virgin Secret Garden – 12cl</span> <span class="jp">（ノンアルジンときゅうり）</span></span><span class="dots"></span><span class="price">15€</span></div>
+                <p class="en">Concombre, basilic, Gin sans alcool, jus de citron, sirop de myrtille, champagne sans alcool</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Virgin Inferno Station – 14cl</span> <span class="jp">（ノンアルウイスキー、桃と唐辛子）</span></span><span class="dots"></span><span class="price">15€</span></div>
+                <p class="en">Whisky sans alcool, jus d’abricot, sirop de pêche, sirop de piment, jus de citron vert, Magic Velvet</p>
+              </li>
+            </ul>
+
+            <h3 class="subhead">Gin &amp; Tonic <span class="jp-h">（ジントニック）</span></h3>
+            <p class="sec-note" style="text-align:left">17€ — ジン（4cl）にトニック（25cl）付き <span style="color:var(--bord)">（ジンセレクション、4cl／トニック付き、25cl）</span></p>
+            <ul class="items">
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Tanqueray Ten</span> <span class="jp">（テンカレーNo.10、英・クリーミーでドライ）</span></span><span class="dots"></span><span class="price">17€</span></div>
+                <p class="en">Gin anglais crémeux, sec avec une belle longueur en bouche</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Citadelle</span> <span class="jp">（シタデル、仏・スパイシーでフローラル）</span></span><span class="dots"></span><span class="price">17€</span></div>
+                <p class="en">Gin français épicé avec une richesse florale caractéristique</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Hendrick’s</span> <span class="jp">（ヘンドリックス、スコットランド・バラときゅうり）</span></span><span class="dots"></span><span class="price">17€</span></div>
+                <p class="en">Gin écossais, aromatique, pétales de rose et la fraicheur du concombre</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Christian Drouin</span> <span class="jp">（クリスチャン・ドルーアン、仏／ジュニパーとリンゴのブレンド）</span></span><span class="dots"></span><span class="price">17€</span></div>
+                <p class="en">Gin français certainement le gin le plus surprenant, avec ce mélange de genièvre et de pomme</p>
+              </li>
+              <li class="item">
+                <div class="mrow"><span class="name"><span class="fr">Gin XII</span> <span class="jp">（ジンXII、仏・12種の植物）</span></span><span class="dots"></span><span class="price">17€</span></div>
+                <p class="en">Gin français, mélange de 12 plantes issues des collines de Haute Provence</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="tbmenu" id="tb-spiritueux">
+            <div class="msec-head">
+              <h2 class="sec-fr">LES SPIRITUEUX</h2>
+              <div class="sec-sub"><span class="jp-h">（スピリッツ、4cl）</span> <span class="en-h">Spirits · 4cl</span></div>
+            </div>
+
+            <h3 class="subhead">Whisky Blended <span class="jp-h">（ブレンデッドウイスキー）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Johnnie Walker Red Label — Intense et fruité</span> <span class="jp">（ジョニーウォーカー赤、濃厚でフルーティー）</span></span><span class="dots"></span><span class="price">14€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Johnnie Walker Black Label — Doux avec la force de la tourbe sur une finale fumée</span> <span class="jp">（ジョニーウォーカー黒、ピートと煙の余韻）</span></span><span class="dots"></span><span class="price">16€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Johnnie Walker Blue Label — Intensité, complexité, fruits secs et chocolat amer</span> <span class="jp">（ジョニーウォーカー青、ドライフルーツとビターチョコ）</span></span><span class="dots"></span><span class="price">24€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Single Malt <span class="jp-h">（シングルモルト）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Glenmorangie 10 ans — Highlands, élégance, finesse, le charme des fruits savoureux</span> <span class="jp">（グレンモーレンジィ10年、ハイランド）</span></span><span class="dots"></span><span class="price">18€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Knockando 12 ans — Speyside, fruité et délicat</span> <span class="jp">（ノッカンドー12年、スペイサイド）</span></span><span class="dots"></span><span class="price">18€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Japon Whiskey <span class="jp-h">（ジャパニーズウイスキー）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Nikka From The Barrel — Japon, notes marine sur fond boisée vanillé</span> <span class="jp">（ニッカ フロム・ザ・バレル）</span></span><span class="dots"></span><span class="price">21€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Nikka Coffey Grain — Japon, doux et frais avec une finalité fruitée</span> <span class="jp">（ニッカ カフェグレーン）</span></span><span class="dots"></span><span class="price">21€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Bourbon <span class="jp-h">（バーボン）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Bulleit — États-Unis, Kentucky, caractère plus sec</span> <span class="jp">（ブレット、ケンタッキー・ドライ）</span></span><span class="dots"></span><span class="price">16€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Rhum – Ron <span class="jp-h">（ラム）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Diplomatico — Vénézuela, rhum ambré</span> <span class="jp">（ディプロマティコ、ベネズエラ）</span></span><span class="dots"></span><span class="price">18€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Don Papa — Philippines</span> <span class="jp">（ドン・パパ、フィリピン）</span></span><span class="dots"></span><span class="price">18€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Ron Appleton Signature — Jamaïque</span> <span class="jp">（アプルトン、ジャマイカ）</span></span><span class="dots"></span><span class="price">18€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">J. Bailly — Martinique, 12 ans d’âge</span> <span class="jp">（J.バイイ、マルティニーク12年）</span></span><span class="dots"></span><span class="price">18€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Vodka <span class="jp-h">（ウォッカ）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Grey Goose — France, douce et florale</span> <span class="jp">（グレイグース、仏・まろやかでフローラル）</span></span><span class="dots"></span><span class="price">17€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Grey Goose poire — France, fruité et florale</span> <span class="jp">（グレイグース洋梨）</span></span><span class="dots"></span><span class="price">17€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Tequila <span class="jp-h">（テキーラ）</span></h3>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Silver Patron — 100% Agave bleu, Mexique, authentique</span> <span class="jp">（パトロン・シルバー、メキシコ）</span></span><span class="dots"></span><span class="price">14€</span></div></li>
+            </ul>
+
+            <h3 class="subhead">Les Bières <span class="jp-h">（ビール）</span></h3>
+            <p class="sec-note" style="text-align:left">Bouteille <span style="color:var(--bord)">（ボトル）</span> – 33cl</p>
+            <ul class="items">
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Desperados</span> <span class="jp">（デスペラードス）</span></span><span class="dots"></span><span class="price">9,50€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Heineken 0.0 — Bière sans alcool</span> <span class="jp">（ハイネケン0.0、ノンアルコール）</span></span><span class="dots"></span><span class="price">9€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Gallia Champs Libre</span> <span class="jp">（ガリア）</span></span><span class="dots"></span><span class="price">11€</span></div></li>
+              <li class="item"><div class="mrow"><span class="name"><span class="fr">Mort Subite</span> <span class="jp">（モール・シュビット）</span></span><span class="dots"></span><span class="price">11€</span></div></li>
+            </ul>
+            <p class="sec-note" style="text-align:left">Pression <span style="color:var(--bord)">（生ビール）</span></p>
+            <table class="wtbl">
+              <tr><th>Draught</th><th>33cl</th><th>50cl</th></tr>
+              <tr class="item"><td><span class="fr">Heineken</span> <span class="jp">（ハイネケン）</span></td><td class="p">9€</td><td class="p">11€</td></tr>
+              <tr class="item"><td><span class="fr">Affligem</span> <span class="jp">（アフリゲム）</span></td><td class="p">9,50€</td><td class="p">12€</td></tr>
+              <tr class="item"><td><span class="fr">Panaché / Monaco</span> <span class="jp">（パナシェ／モナコ、ビアカクテル）</span></td><td class="p">9€</td><td class="p">11,50€</td></tr>
+            </table>
+          </section>
+        </div>
+        </div>
+        <p class="note-src">* Tuber melanosporum(黒トリュフの学名)。バーラウンジの価格は税・サービス料込み(Prix nets – Service compris)。L’abus d’alcool est dangereux pour la santé. À consommer avec modération.(お酒は適量を心がけてください)<br />出典: Le Train Bleu 公式サイトのメニューPDF — <a href="https://www.le-train-bleu.com/media/original/5aafbd337650f/carte-restaurant-janv-2026.pdf" target="_blank" rel="noopener">レストランメニュー(2026年1月版)</a> / <a href="https://www.le-train-bleu.com/media/original/carte-lounge-ete.pdf" target="_blank" rel="noopener">バーラウンジメニュー</a> / <a href="https://www.le-train-bleu.com/en/" target="_blank" rel="noopener">公式サイト</a></p>
+      </section>
+
       <footer>
         <p>便名・時刻・料金は2026年9月時点の公開情報をもとにした目安です。実際のご予約前に、航空会社・SNCF公式サイトおよび各店舗で最新情報をご確認ください。地図上の位置関係も概略です。正確な位置・徒歩ルートは本文中の「Map↗」「Google Maps ↗」リンク、または現地の地図アプリでご確認ください。</p>
         <p>写真はWikimedia Commonsに掲載の画像です。撮影者とライセンスは、各写真のキャプションのリンク先(ファイルページ)でご確認ください。その他の写真は、各キャプションに記した出典ページをご覧ください。</p>
@@ -1654,6 +2524,64 @@
         }
         setup('lyon');
         setup('paris');
+      })();
+    </script>
+      <script>
+      (function () {
+        var root = document.querySelector('.ltb');
+        if (!root) return;
+        var tabRest = document.getElementById('tb-tab-rest');
+        var tabLounge = document.getElementById('tb-tab-lounge');
+        var panelRest = document.getElementById('tb-panel-rest');
+        var panelLounge = document.getElementById('tb-panel-lounge');
+        var q = document.getElementById('tb-q');
+        var noresult = document.getElementById('tb-noresult');
+        var searching = false;
+
+        function setTab(which) {
+          var rest = which === 'rest';
+          tabRest.setAttribute('aria-selected', rest ? 'true' : 'false');
+          tabLounge.setAttribute('aria-selected', rest ? 'false' : 'true');
+          if (!searching) {
+            panelRest.classList.toggle('hidden', !rest);
+            panelLounge.classList.toggle('hidden', rest);
+          }
+        }
+        tabRest.addEventListener('click', function () { setTab('rest'); });
+        tabLounge.addEventListener('click', function () { setTab('lounge'); });
+
+        function normText(s) {
+          return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        var items = Array.prototype.slice.call(root.querySelectorAll('.item'));
+        var sections = Array.prototype.slice.call(root.querySelectorAll('section.tbmenu'));
+        items.forEach(function (el) { el._t = normText(el.textContent); });
+
+        function applySearch() {
+          var query = normText(q.value.trim());
+          searching = query.length > 0;
+          if (!searching) {
+            items.forEach(function (el) { el.classList.remove('hidden'); });
+            sections.forEach(function (s) { s.classList.remove('hidden'); });
+            noresult.style.display = 'none';
+            setTab(tabRest.getAttribute('aria-selected') === 'true' ? 'rest' : 'lounge');
+            return;
+          }
+          panelRest.classList.remove('hidden');
+          panelLounge.classList.remove('hidden');
+          var anyVisible = false;
+          items.forEach(function (el) {
+            var hit = el._t.indexOf(query) !== -1;
+            el.classList.toggle('hidden', !hit);
+            if (hit) anyVisible = true;
+          });
+          sections.forEach(function (s) {
+            var has = s.querySelector('.item:not(.hidden)');
+            s.classList.toggle('hidden', !has);
+          });
+          noresult.style.display = anyVisible ? 'none' : 'block';
+        }
+        q.addEventListener('input', applySearch);
       })();
     </script>
   </body>
