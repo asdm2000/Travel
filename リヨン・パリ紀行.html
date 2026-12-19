@@ -262,6 +262,11 @@
       .chip{display:inline-flex; align-items:center; min-height:38px; padding:5px 15px; border:1px solid var(--line2); border-radius:999px; background:var(--card); font-size:.88rem; font-weight:700; text-decoration:none; color:var(--ink)}
       .chip:hover{border-color:var(--blue); color:var(--blue)}
 
+      /* ---------- directions (方面・乗り場) ---------- */
+      #directions{scroll-margin-top:76px}
+      .dir{display:inline-block; background:var(--blue-soft); border:1px solid var(--blue); border-radius:6px; padding:0 7px; font-weight:900; font-size:.92em; line-height:1.55; overflow-wrap:anywhere}
+      table.tbl td.dest{font-weight:900}
+
       .ratebox{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
       .ratebox input{width:110px; min-height:40px; font-size:1rem; padding:6px 10px; border:1.5px solid var(--line2); border-radius:8px; background:var(--card); color:var(--ink)}
       /* ---------- Le Train Bleu menu (merged) ---------- */
@@ -349,7 +354,7 @@
 
       <nav class="toc" aria-label="目次">
         <div class="row">
-          <a href="#itinerary">日程</a><a href="#lyon-food">リヨン食べ歩き</a><a href="#map-lyon">リヨン地図</a><a href="#map-paris">パリ地図</a><a href="#paris-markets">パリ市場食べ歩き</a><a href="#reviews">口コミ評価</a><a href="#hotels">ホテル</a><a href="#transport">交通・TGV</a><a href="#tickets">切符の買い方</a><a href="#costs">費用</a><a href="#manners">マナー</a><a href="#checklist">チェックリスト</a><a href="#links">公式リンク</a><a href="#contacts">連絡先</a><a href="#train-bleu-menu">トラン・ブルー メニュー</a>
+          <a href="#itinerary">日程</a><a href="#lyon-food">リヨン食べ歩き</a><a href="#map-lyon">リヨン地図</a><a href="#map-paris">パリ地図</a><a href="#paris-markets">パリ市場食べ歩き</a><a href="#reviews">口コミ評価</a><a href="#hotels">ホテル</a><a href="#directions">方面・乗り場</a><a href="#transport">交通・TGV</a><a href="#tickets">切符の買い方</a><a href="#costs">費用</a><a href="#manners">マナー</a><a href="#checklist">チェックリスト</a><a href="#links">公式リンク</a><a href="#contacts">連絡先</a><a href="#train-bleu-menu">トラン・ブルー メニュー</a>
         </div>
       </nav>
 
@@ -1026,6 +1031,74 @@
 </div>
 </div>
 </section>
+
+      <section id="directions">
+        <div class="sec-head"><span class="en">Directions</span><h2>公共交通の乗り方（方面・乗り場）</h2></div>
+        <p>乗り場では、<strong>終点名「Direction ○○」の表示</strong>でホーム（乗り場）を選びます。下の表の <span class="dir">Direction ○○</span> が、駅の案内表示で探す終点名です。</p>
+
+        <h3 class="sub">リヨン（TCL）</h3>
+        <div class="tblwrap"><table class="tbl">
+          <colgroup><col style="width:27%" /><col /></colgroup>
+          <thead><tr><th>行き先</th><th>乗り方（方面・乗り場）</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="行き先" class="dest">ホテル（Part-Dieu）→ Bellecour／旧市街</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>メトロB</strong> Gare Part-Dieu–Vivier Merle駅から <span class="dir">Direction Saint-Genis-Laval Hôpital Lyon Sud</span> 行き。Saxe-Gambettaで<strong>メトロD</strong> <span class="dir">Direction Gare de Vaise</span> 行きに乗換え、Bellecour／Vieux Lyon–Cathédrale Saint-Jeanで下車。<br />帰りは逆：メトロD <span class="dir">Direction Gare de Vénissieux</span> 行き → Saxe-GambettaでメトロB <span class="dir">Direction Charpennes</span> 行き。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">フルヴィエール</td>
+              <td data-l="乗り方（方面・乗り場）">Vieux Lyon駅から<strong>フニキュレールF2</strong> <span class="dir">Direction Fourvière</span> 行き（大聖堂）。古代劇場は<strong>F1</strong> <span class="dir">Direction Saint-Just</span> 行き、Minimes–Théâtres Romainsで下車。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">BeauCoCo（Brotteaux）</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>メトロB</strong> <span class="dir">Direction Charpennes</span> 行きで1駅、Brotteauxで下車。帰りは <span class="dir">Direction Saint-Genis-Laval Hôpital Lyon Sud</span> 行き。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">Terreaux／Opéra／Regain方面</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>メトロB</strong> <span class="dir">Direction Charpennes</span> 行きでCharpennes、<strong>メトロA</strong> <span class="dir">Direction Perrache</span> 行きに乗換え、Hôtel de Ville–Louis Pradelで下車。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">クロワ＝ルース</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>メトロCは運休中</strong>（2027年3月末まで見込み）。代替バス「<strong>Bus Relais Métro C</strong>」がHôtel de Ville（17 rue d'Algérie）から <span class="dir">Direction Cuire</span> 方面、Place des Tapis（Croix-Rousse）で下車。5:00〜0:30運行。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">コンフリュアンス博物館</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>トラムT1</strong> Gare Part-Dieu–Vivier Merle停留所から <span class="dir">Direction Debourg</span> 行き、Musée des Confluencesで下車。帰りは <span class="dir">Direction IUT Feyssine</span> 行き。</td>
+            </tr>
+          </tbody>
+        </table></div>
+        <div class="warn">
+          <p style="margin:0"><strong>注意：</strong>TCLは年末までスト予告があり、メトロA・B・Dとフニキュレールが時間帯で止まる日があります。当日朝に<a href="https://www.tcl.fr/" target="_blank" rel="noopener">tcl.fr</a>／アプリで確認してください。</p>
+        </div>
+
+        <h3 class="sub">パリ（メトロ）</h3>
+        <div class="tblwrap"><table class="tbl">
+          <colgroup><col style="width:27%" /><col /></colgroup>
+          <thead><tr><th>行き先</th><th>乗り方（方面・乗り場）</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="行き先" class="dest">Gare de Lyon → チュイルリー／グラン・パレ／ノートルダム方面</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>メトロ1号線</strong> <span class="dir">Direction La Défense</span> 行き。<br />下車駅：Tuileries／Palais Royal–Musée du Louvre（チュイルリー市場）、Champs-Élysées–Clemenceau（グラン・パレ）、Hôtel de Ville（ノートルダムへ徒歩）。<br />帰りは <span class="dir">Direction Château de Vincennes</span> 行き。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">ボンマルシェ</td>
+              <td data-l="乗り方（方面・乗り場）">Assemblée Nationale駅から<strong>12号線</strong> <span class="dir">Direction Mairie d'Issy</span> 行き、Sèvres-Babyloneで下車。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">ギャラリー・ラファイエット／プランタン</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>Saint-Lazare駅</strong>または<strong>Havre-Caumartin駅</strong>が最寄り。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">TOWA</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>Ledru-Rollin駅（8号線）</strong>。ホテルからは徒歩10〜15分。<br />帰りは8号線 <span class="dir">Direction Créteil–Pointe du Lac</span> 行きでBastille、1号線 <span class="dir">Direction Château de Vincennes</span> 行きでGare de Lyon、または徒歩。</td>
+            </tr>
+            <tr>
+              <td data-l="行き先" class="dest">ディオール本店（30 Montaigne）</td>
+              <td data-l="乗り方（方面・乗り場）"><strong>Alma-Marceau駅（9号線）</strong>または<strong>Franklin D. Roosevelt駅（1・9号線）</strong>。</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </section>
 
       <section id="transport">
         <div class="sec-head"><span class="en">Transport</span><h2>交通・チケット・TGV</h2></div>
