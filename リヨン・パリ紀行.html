@@ -331,6 +331,237 @@
 
       footer{margin-top:56px; border-top:2px solid var(--ink); padding-top:16px; font-size:.82rem; color:var(--muted)}
       footer p{margin:.5em 0}
+
+      /* ============================================================
+         印刷版(A4両面・中綴じ冊子想定、カラー印刷前提)
+         画面表示は変えず、印刷時だけ本文を白地・黒文字にしつつ、
+         写真・地図・アクセント色はカラーのまま印刷する。
+         背景色が落ちて白文字だけ残らないよう、全要素に
+         print-color-adjust: exact を指定して背景ごと印刷させる。
+         ============================================================ */
+      @page{
+        size:A4;
+        margin:15mm;
+      }
+      /* 両面印刷では、ページ番号が小口(外側)に来るよう左右で入れ替える */
+      @page:right{
+        @bottom-left{content:"リヨン・パリ紀行"; font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; font-size:8pt; color:#7d7462}
+        @bottom-right{content:counter(page) " / " counter(pages); font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; font-size:8pt; color:#7d7462}
+      }
+      @page:left{
+        @bottom-left{content:counter(page) " / " counter(pages); font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; font-size:8pt; color:#7d7462}
+        @bottom-right{content:"リヨン・パリ紀行"; font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif; font-size:8pt; color:#7d7462}
+      }
+      @media print{
+        /* 画面がダークモードでも、印刷はライト配色のカラーで出す。
+           本文の地の文は白地・黒文字、アクセントは画面と同じ色。 */
+        :root{
+          --paper:#fff; --card:#fff; --card2:#f1e9da;
+          --ink:#201a13; --ink2:#45402f; --muted:#6e6450;
+          --line:#ddd2bd; --line2:#c2b08c;
+          --terra:#9c3d2a; --terra-soft:#f3e0d8;
+          --blue:#2f4d6d; --blue-soft:#e2eaf2;
+          --gold:#8a6a20; --gold-soft:#f3ead2;
+          --green:#3f6b4f; --green-soft:#e3eee5;
+          --shadow:none;
+        }
+        html{font-size:10.5pt; color-scheme:light}
+        body{background:#fff; color:#111; font-size:10.5pt; line-height:1.65}
+        *{
+          box-shadow:none !important;
+          text-shadow:none !important;
+          print-color-adjust:exact;
+          -webkit-print-color-adjust:exact;
+        }
+        img{print-color-adjust:exact; -webkit-print-color-adjust:exact}
+        .wrap{max-width:none; margin:0; padding:0}
+        p,li{orphans:3; widows:3}
+        a{color:var(--blue); text-decoration:underline; text-underline-offset:2px}
+        a[href]::after{content:none !important}
+        .small{color:var(--ink2)}
+        .note-src,.updated{color:var(--muted)}
+        /* ダークモード用の濃色文字指定を、濃い背景＋白文字に戻す */
+        .pin,.day-badge,.step .no,.btn.solid{color:#fff}
+
+        /* ----- ヒーロー: 写真と題字を分け、題字は白地に黒文字 ----- */
+        .hero{margin:0}
+        .hero img{width:100%; height:58mm; object-fit:cover; object-position:center 38%}
+        .hero .veil{display:none}
+        .hero .credit{position:static; margin-top:3pt; text-align:right; font-size:7.5pt; color:var(--muted)}
+        .hero .credit a{color:var(--muted)}
+        .hero .hero-in{position:static; padding:10pt 0 0; color:#111}
+        .hero .hero-in .inner{max-width:none; margin:0}
+        .hero .kicker{font-size:8.5pt; color:var(--terra); opacity:1}
+        .hero h1{font-size:27pt; margin:.12em 0 .08em; color:#111}
+        .hero .sub{font-size:11.5pt; color:var(--ink2); opacity:1}
+        .route{gap:4pt; margin-top:10pt}
+        .route span{background:var(--card); border:.75pt solid var(--line2); color:var(--ink2); font-size:8.5pt; padding:2pt 8pt}
+        .route span b{color:var(--terra)}
+        .updated{margin-top:6pt; font-size:8.5pt}
+
+        /* ----- 画面用ナビ・操作要素は印刷しない ----- */
+        nav.toc,.ltb .toolbar,.ltb .chips,.ltb .noresult,.progress{display:none !important}
+        #checklist p.small{display:none}
+        .route-link a.btn{display:none}
+        #map-lyon .btnrow,#map-paris .btnrow{display:none}
+        #map-lyon > p:nth-of-type(2),#map-paris > p:nth-of-type(2){display:none}
+
+        /* ----- 見出し ----- */
+        section{margin-top:24pt}
+        .sec-head{border-bottom:1.5pt solid var(--ink); padding-bottom:5pt; margin-bottom:12pt; break-after:avoid; break-inside:avoid}
+        .sec-head .en{color:var(--terra); font-size:7.5pt}
+        .sec-head h2{font-size:17pt; color:var(--ink)}
+        h3.sub{font-size:13pt; color:var(--ink); border-left:4pt solid var(--terra); padding-left:8pt; margin:20pt 0 7pt; break-after:avoid; break-inside:avoid}
+        h4.mini{font-size:11pt; color:var(--ink); margin:14pt 0 4pt; break-after:avoid; break-inside:avoid}
+        h1,h2,h3,h4,h5,.flowtitle,.day-head,.ltb .msec-head,.ltb .subhead,.ltb .course-head{break-after:avoid; break-inside:avoid}
+        .flowtitle{color:var(--blue); margin:14pt 0 6pt}
+
+        /* ----- カード類 ----- */
+        .card,.warn,.hcard,.step,.leg,.say,.ltb .course{border-radius:2.5mm}
+        .card{background:var(--card); border:.75pt solid var(--line2); padding:12pt 14pt}
+        .warn{background:var(--gold-soft); border:1.25pt solid var(--gold); padding:11pt 14pt}
+        .hcard{background:var(--card); border:.75pt solid var(--line2); padding:11pt 13pt; break-inside:avoid}
+        .hcard .area{color:var(--terra)}
+        .hgrid{grid-template-columns:1fr 1fr; gap:4mm}
+        dl.kv dt{color:var(--ink2)}
+        .say{background:var(--blue-soft); border:.75pt solid var(--blue)}
+        .leg{background:var(--card2); border:.75pt solid var(--line2); padding:9pt 12pt; break-inside:avoid}
+        .leg .nm,.leg .mid{color:var(--ink2)}
+        .leg .fn{color:var(--terra)}
+        .leg .mid .ln{border-top:1.5pt solid var(--line2)}
+        .leg .mid .ln::after{border-left-color:var(--line2)}
+        .steps{grid-template-columns:1fr 1fr; gap:3mm}
+        .altbox{grid-template-columns:1fr 1fr; gap:3mm}
+        .step{background:var(--card); border:.75pt solid var(--line2); border-top:3pt solid var(--blue); padding:9pt 11pt; break-inside:avoid}
+        .altbox .step{border-top-color:var(--gold)}
+        .step .no{background:var(--blue); color:#fff}
+        .step p{color:var(--ink2)}
+        .emg{grid-template-columns:repeat(4,1fr); gap:3mm}
+        .emg a{background:var(--terra-soft); border:1.25pt solid var(--terra); color:var(--ink); padding:8pt 4pt; break-inside:avoid}
+        .emg .num{color:var(--terra)}
+        .phrases{grid-template-columns:1fr 1fr; gap:2mm 7mm}
+        .phrase{border-bottom:.5pt dashed var(--line2); break-inside:avoid}
+        .phrase .rd{color:var(--terra)}
+        .phrase .jp{color:var(--ink2)}
+
+        /* ----- チップ・バッジ・ボタン風リンク(色は画面のまま) ----- */
+        .btn,.chip,.linkgrid .chip{
+          min-height:0; padding:2pt 9pt;
+          font-size:8.8pt; text-decoration:none;
+        }
+        .btnrow{gap:4pt; margin-top:8pt}
+        .linkgrid .row{gap:4pt}
+
+        /* ----- 日程カード ----- */
+        .day{background:var(--card); border:1pt solid var(--line2); border-radius:3mm; overflow:visible; margin-top:16pt; break-inside:auto}
+        .day-head{border-bottom:1pt solid var(--line); gap:10pt}
+        .day-badge{background:var(--blue); color:#fff; min-width:22mm; padding:9pt 6pt}
+        .day-badge .d{color:#fff}
+        .day-badge .n{font-size:20pt; color:#fff}
+        .day-badge .w{color:#fff; opacity:.92}
+        .day-title{padding:9pt 12pt 9pt 0}
+        .day-title .stay{color:var(--terra)}
+        .day-title h3{font-size:13pt; color:var(--ink)}
+        .day-body{padding:2pt 13pt 11pt}
+        .route-link{margin:8pt 0 0}
+        .route-link .note{color:var(--ink2)}
+        .slot{grid-template-columns:19mm 1fr; gap:4pt 10pt; padding:7pt 0; border-bottom:.5pt dashed var(--line2); break-inside:avoid}
+        .slot .t{color:var(--blue)}
+
+        /* ----- 写真(カラーのまま) ----- */
+        .gallery{grid-template-columns:1fr 1fr; gap:3.5mm; margin:10pt 0 4pt}
+        .gallery.one{grid-template-columns:1fr}
+        .gallery.three{grid-template-columns:repeat(3,1fr)}
+        figure.ph{break-inside:avoid}
+        figure.ph img{border:.5pt solid var(--line2); border-radius:2mm; aspect-ratio:3/2}
+        .gallery.one figure.ph img{aspect-ratio:auto; max-height:58mm}
+        .gallery.one figure.ph.fit img{max-height:72mm}
+        figure.ph figcaption{font-size:7.8pt; color:var(--muted); margin-top:3pt}
+        figure.ph figcaption a{color:var(--muted)}
+
+        /* ----- 表(印刷幅でスマホ用レイアウトにならないよう表組みを固定) ----- */
+        .tblwrap{border:.75pt solid var(--line2); border-radius:2mm; overflow:visible; background:var(--card); margin:8pt 0; break-inside:auto}
+        table.tbl{display:table; width:100%; font-size:9.3pt; line-height:1.5}
+        table.tbl thead{display:table-header-group}
+        table.tbl tbody{display:table-row-group}
+        table.tbl tr{display:table-row; break-inside:avoid}
+        table.tbl th,table.tbl td{display:table-cell; padding:5pt 6pt}
+        table.tbl td::before{content:none !important}
+        table.tbl th{background:var(--card2); color:var(--ink); border-bottom:1.5pt solid var(--line2); white-space:normal}
+        table.tbl td{border-bottom:.5pt solid var(--line); color:#111}
+        table.tbl tr.grp td{background:var(--card2); color:var(--ink)}
+        table.tbl tr.grp.totals td{background:var(--terra-soft); color:var(--terra); border-top:1.5pt solid var(--terra); border-bottom:1.5pt solid var(--terra)}
+        table.tbl tr.sum td{background:var(--gold-soft); border-top:1pt solid var(--gold)}
+        .ratebox input{
+          width:17mm; min-height:0; padding:0 2pt; font-size:10pt;
+          border:none; border-bottom:1pt solid var(--ink); border-radius:0;
+          background:#fff; color:#111;
+        }
+        .ratebox input::placeholder{color:transparent}
+
+        /* ----- 地図: 操作用地図を隠し、静止地図と注記を出す(カラーのまま) ----- */
+        .legend,.imap,.map-info,.map-list,.map-list-label{display:none !important}
+        .imap-wrap{margin:8pt 0 4pt}
+        .map-fallback{display:block !important; break-inside:avoid}
+        .map-fallback img{width:100%; height:auto; border:.75pt solid var(--line2); border-radius:2mm}
+        .map-credit{font-size:7.5pt; color:var(--muted)}
+        .map-credit a{color:var(--muted)}
+        .imap-wrap::after{
+          content:"※ 地図は位置関係の目安です。番号付きの詳しい地図とルートは、Web版でご確認ください。";
+          display:block; margin-top:5pt; font-size:8.5pt; color:var(--ink2);
+        }
+
+        /* ----- チェックリスト: 紙に書き込める□欄として残す ----- */
+        .check li{border-bottom:.5pt dashed var(--line2); break-inside:avoid}
+        .check label{min-height:0; padding:6pt 2pt; gap:8pt}
+        .check input{width:12pt; height:12pt; margin-top:2pt; accent-color:var(--green)}
+        .check input:checked + span{color:var(--muted)}
+
+        /* ----- Le Train Bleu メニュー: タブの両方を全文印刷する ----- */
+        #train-bleu-menu{break-before:page}
+        .ltb{--bord:#7c1d2e}
+        .ltb .hidden{display:block !important}
+        .ltb .noresult{display:none !important}
+        #tb-panel-rest::before,#tb-panel-lounge::before{
+          display:block; margin:16pt 0 4pt; padding-bottom:5pt;
+          border-bottom:1.5pt solid var(--ink);
+          font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+          font-size:15pt; font-weight:800; color:var(--ink); break-after:avoid;
+        }
+        #tb-panel-rest::before{content:"レストラン RESTAURANT"}
+        #tb-panel-lounge::before{content:"バーラウンジ BAR LOUNGE"; break-before:page}
+        .ltb section.tbmenu{margin-top:20pt}
+        .ltb .msec-head{margin-bottom:10pt}
+        .ltb .sec-fr{font-size:17pt; color:var(--blue)}
+        .ltb .sec-sub .jp-h{color:var(--bord)}
+        .ltb .sec-sub .en-h{color:var(--muted)}
+        .ltb .sec-note{color:var(--muted)}
+        .ltb .subhead{color:var(--gold); margin:16pt 0 5pt}
+        .ltb .subhead .jp-h{color:var(--bord)}
+        .ltb li.item{padding:7pt 1pt 8pt; border-bottom:.5pt dotted var(--line2); break-inside:avoid}
+        .ltb .name .jp,.ltb .note .jp{color:var(--bord)}
+        .ltb .dots{border-bottom:.5pt dotted var(--line2)}
+        .ltb .price{color:var(--blue)}
+        .ltb .en{color:var(--muted)}
+        .ltb .note{color:var(--muted)}
+        .ltb .course{background:var(--card); border:.75pt solid var(--gold); padding:13pt 14pt 9pt; break-inside:avoid}
+        .ltb .course-head .fr{color:var(--blue)}
+        .ltb .course-head .cprice{color:var(--gold)}
+        .ltb .course-head .jp{color:var(--bord)}
+        .ltb .course-head .tagline{color:var(--muted)}
+        .ltb .course .ou{color:var(--gold)}
+        .ltb .course .cfoot{color:var(--muted); border-top:.5pt dotted var(--line2)}
+        .ltb .course .cfoot .jp{color:var(--bord)}
+        .ltb table.wtbl{font-size:9.5pt}
+        .ltb table.wtbl th{color:var(--muted); border-bottom:1pt solid var(--gold)}
+        .ltb table.wtbl td{border-bottom:.5pt dotted var(--line2)}
+        .ltb table.wtbl td.p{color:var(--blue)}
+        .ltb table.wtbl .jp{color:var(--bord)}
+        .ltb table.wtbl tr{break-inside:avoid}
+        .ltb table.wtbl thead{display:table-header-group}
+
+        footer{margin-top:30pt; border-top:1.5pt solid var(--ink); padding-top:9pt; font-size:8.5pt; color:var(--muted)}
+      }
     </style>
   </head>
   <body>
@@ -1622,8 +1853,8 @@
 
       <section id="train-bleu-menu">
         <div class="sec-head"><span class="en">Le Train Bleu Menu</span><h2>Le Train Bleu メニュー(日本語併記)</h2></div>
-        <p>1月1日13:00に予約済みの <strong>Le Train Bleu(ル・トラン・ブルー)</strong>(パリ・リヨン駅構内)のメニュー全文です。レストランメニュー(2026年1月版)とバーラウンジメニューを収録し、フランス語の各項目の後ろに日本語をボルドー色の( )で併記しました。タブでレストラン/バーラウンジを切り替えられ、料理名・食材での検索もできます。ランチは11:15〜14:30です。</p>
-        <p class="small">なお、1月版メニューの「旅人コース(Menu du Voyageur)」は<strong>56€</strong>です(日程欄に記した秋版カルトの内容・価格とは異なる場合があります)。メニューは季節により変わります。</p>
+        <p>1月1日13:00に予約済みの <strong>Le Train Bleu(ル・トラン・ブルー)</strong>(パリ・リヨン駅構内)のメニュー全文です。レストランメニュー(秋2026年版、2026年10月21日から)とバーラウンジメニューを収録し、フランス語の各項目の後ろに日本語をボルドー色の( )で併記しました。タブでレストラン/バーラウンジを切り替えられ、料理名・食材での検索もできます。ランチは11:15〜14:30です。</p>
+        <p class="small">Menu du Voyageurは57€、Menu PLMは78€、Menu du Train Bleuは120€です。バーラウンジメニューは2026年1月版（公式で確認できた最新版）です。メニューは季節により変わります。</p>
         <div class="ltb">
         <div class="toolbar">
           <div class="tabs" role="tablist" aria-label="メニューの切り替え">
@@ -1638,293 +1869,106 @@
 
         <!-- ================= RESTAURANT ================= -->
         <div id="tb-panel-rest" role="tabpanel" aria-labelledby="tb-tab-rest">
-          <nav class="chips" aria-label="レストランメニューの目次">
-            <a href="#tb-entrees">前菜</a>
-            <a href="#tb-poissons">魚料理</a>
-            <a href="#tb-viandes">肉料理</a>
-            <a href="#tb-salade">サラダ・チーズ</a>
-            <a href="#tb-desserts">デザート</a>
-            <a href="#tb-courses">コース</a>
-            <a href="#tb-enfants">お子様・その他</a>
-          </nav>
-
-          <section class="tbmenu" id="tb-entrees">
-            <div class="msec-head">
-              <h2 class="sec-fr">LES ENTRÉES</h2>
-              <div class="sec-sub"><span class="jp-h">（前菜）</span> <span class="en-h">Starters</span></div>
-            </div>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Pâté en croûte de volaille et foie gras de canard, poires au vin rouge épicé</span> <span class="jp">（鶏と鴨フォアグラのパテ、洋梨の赤ワイン煮添え）</span></span><span class="dots"></span><span class="price">33€</span></div>
-                <p class="en">Fowl and duck foie gras « pâté en croûte », pear poached in spiced red wine</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Pressé de poireaux fondants, vinaigrette aux algues et huile fumée</span> <span class="jp">（柔らかいポロネギのプレッセ、海藻と燻製オイルのソース）</span></span><span class="dots"></span><span class="price">29€</span></div>
-                <p class="en">Tender leek pressé, seaweed and smoked oil vinaigrette</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Langoustines rôties et œuf cuit mollet, mousseline de céleri, émulsion de crustacés</span> <span class="jp">（手長海老のローストと半熟卵、セロリのムース添え）</span></span><span class="dots"></span><span class="price">38€</span></div>
-                <p class="en">Roasted langoustines and organic soft-boiled egg, celery mousseline, shellfish emulsion</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Émincé de noix de Saint-Jacques à crue et truffe noire*, râpé de panais, vinaigrette au Porto réduit</span> <span class="jp">（ホタテの薄切り 黒トリュフ添え、パースニップとポートのソース）</span></span><span class="dots"></span><span class="price">41€</span></div>
-                <p class="en">Thinly sliced raw scallops with black truffle*, grated parsnip and a reduced Port vinaigrette</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Mousse de pigeon et foie gras de canard, figues et raisins, brioche feuilletée aux épices</span> <span class="jp">（ハトとフォアグラのムース、イチジクとブドウ添え）</span></span><span class="dots"></span><span class="price">36€</span></div>
-                <p class="en">Pigeon mousse and duck foie gras, figs and grapes, puff brioche with spices</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Tartare de dorade royale, huître creuse, gel de citron, crémeux de butternut et courge acidulée</span> <span class="jp">（真鯛のタルタル、牡蠣とレモンのジュレ添え）</span></span><span class="dots"></span><span class="price">35€</span></div>
-                <p class="en">Sea bream tartare, hollow oyster, lemon gel, creamy butternut squash and tangy squash</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Caviar Osciètre d’Aquitaine de la maison Prunier (30g), blinis et condiments</span> <span class="jp">（プルニエ社のキャビア（30g）とブリニ添え）</span></span><span class="dots"></span><span class="price">98€</span></div>
-                <p class="en">Maison Prunier’s Aquitaine caviar (30g), blinis and condiments</p>
-              </li>
-            </ul>
-
-            <h3 class="subhead">Le Végétal <span class="jp-h">（ベジタリアン）</span></h3>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Gnocchis de pommes de terre à la truffe noire*, Beaufort d’Alpage</span> <span class="jp">（じゃがいものニョッキ、黒トリュフとボーフォールチーズ）</span></span><span class="dots"></span><span class="price">34€</span></div>
-                <p class="en">Potato gnocchi with black truffle*, mountain pasture Beaufort cheese</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="tbmenu" id="tb-poissons">
-            <div class="msec-head">
-              <h2 class="sec-fr">LES POISSONS</h2>
-              <div class="sec-sub"><span class="jp-h">（魚料理）</span> <span class="en-h">Fishes</span></div>
-            </div>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Saint-Jacques rôties à la Dieppoise, moules, champignons et racines d’hiver</span> <span class="jp">（ホタテのディエップ風ロースト、ムール貝と冬の根菜）</span></span><span class="dots"></span><span class="price">49€</span></div>
-                <p class="en">Dieppe-style scallops, mussels, mushrooms and winter roots</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Quenelles de brochet, sauce Newburgh, riz basmati grillé</span> <span class="jp">（カワカマスのクネル、ニューバーグソースと焼きバスマティライス）</span></span><span class="dots"></span><span class="price">36€</span></div>
-                <p class="en">Pike quenelle, Newburgh sauce, toasted basmati rice</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Pointes de filet de Saint-Pierre à la plancha, barigoule d’artichauts à l’anguille fumée, jeunes poireaux, beurre de cresson</span> <span class="jp">（マトウダイの鉄板焼き、アーティチョークと燻製ウナギ、クレソンバター）</span></span><span class="dots"></span><span class="price">52€</span></div>
-                <p class="en">Roasted John Dory fillets, artichoke barigoule with smoked eel, baby leeks, watercress butter</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Turbot entier, tombée d’épinards et beurre blanc</span> <span class="jp">（ターボット丸ごとグリル、ほうれん草とブールブランソース）</span></span><span class="dots"></span><span class="price">135€</span></div>
-                <p class="en">Grilled turbot, beurre blanc, spinach</p>
-                <p class="note">À partager pour 2 personnes – selon arrivage <span class="jp">（2人分・入荷状況による）</span></p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="tbmenu" id="tb-viandes">
-            <div class="msec-head">
-              <h2 class="sec-fr">LES VIANDES</h2>
-              <div class="sec-sub"><span class="jp-h">（肉料理）</span> <span class="en-h">Meats</span></div>
-            </div>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Gigot d’agneau de nos régions rôti, servi à la voiture de tranche, gratin dauphinois façon « Michel Rostang »</span> <span class="jp">（仔羊モモ肉のロースト、ポテトグラタン添え）</span></span><span class="dots"></span><span class="price">47€</span></div>
-                <p class="en">Roast leg of local lamb, served at your table from the carving trolley, Michel Rostang’s potato gratin dauphinois</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Tartare de bœuf à votre goût, frites maison et salade de jeunes pousses</span> <span class="jp">（牛肉のタルタル、自家製フライと若芽サラダ）</span></span><span class="dots"></span><span class="price">38€</span></div>
-                <p class="en">Beef tartare, seasoned to your taste, home-made chips and baby leaf salad</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Suprême de volaille fermière façon « Cordon bleu », jambon Prince de Paris et Comté, pomme purée</span> <span class="jp">（地鶏のコルドンブルー風、ハムとコンテチーズ、ポテトピューレ）</span></span><span class="dots"></span><span class="price">41€</span></div>
-                <p class="en">“Cordon bleu”, potato purée, free-range poultry, Prince de Paris ham and Comté cheese</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Filet de bœuf à la casserole, flambé sous vos yeux, sauce au poivre, pommes Darphin au persil simple</span> <span class="jp">（牛フィレのフランベ、胡椒ソースとポテトガレット）</span></span><span class="dots"></span><span class="price">48€</span></div>
-                <p class="en">Beef fillet casserole, flambéed before your eyes, with pepper sauce and simple parsley darphin potatoes</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Pot au feu de veau à la truffe noire*, légumes d’hiver au bouillon corsé</span> <span class="jp">（仔牛のポトフ 黒トリュフ風味、冬野菜と濃厚ブイヨン）</span></span><span class="dots"></span><span class="price">45€</span></div>
-                <p class="en">Veal pot-au-feu with black truffle*, winter vegetables in a rich broth</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="tbmenu" id="tb-salade">
-            <div class="msec-head">
-              <h2 class="sec-fr">LA SALADE ET LES FROMAGES</h2>
-              <div class="sec-sub"><span class="jp-h">（サラダとチーズ）</span> <span class="en-h">Salad &amp; Cheeses</span></div>
-            </div>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Salade de jeunes pousses assaisonnée à votre goût (huile d’olive des Baux de Provence, vinaigre de Xérès ou vinaigre balsamique, abricots secs, noix et noisettes)</span> <span class="jp">（若芽サラダ、お好みのドレッシングで）</span></span><span class="dots"></span><span class="price">13€</span></div>
-                <p class="en">Baby leaf salad, dressed to your taste (Baux de Provence olive oil, sherry vinegar or balsamic vinegar, dried apricots, walnuts and hazelnuts)</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Plateau de fromages affinés de nos régions</span> <span class="jp">（地元の熟成チーズ盛り合わせ）</span></span><span class="dots"></span><span class="price">16€</span></div>
-                <p class="en">Platter of local mature cheeses</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="tbmenu" id="tb-desserts">
-            <div class="msec-head">
-              <h2 class="sec-fr">LES DESSERTS</h2>
-              <div class="sec-sub"><span class="jp-h">（デザート）</span> <span class="en-h">Desserts</span></div>
-            </div>
-            <p class="sec-note">デザートは全品 19€</p>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（ババ・オ・ラム、柑橘風味ラムとバニラホイップ）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Neapolitan rum baba, citrus-infused rum, vanilla whipped cream</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Ganache moelleuse au chocolat « Guanaja », sablé cacao, noisettes caramélisées</span> <span class="jp">（チョコレートガナッシュとキャラメルヘーゼルナッツ）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Soft Guanaja chocolate ganache, cocoa shortbread, caramelized hazelnuts</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Soufflé chaud aux kumquats, sorbet kalamansi-estragon</span> <span class="jp">（金柑の温かいスフレ、カラマンシーとタラゴンのソルベ）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Warm kumquat soufflé, kalamansi-tarragon sorbet</p>
-                <p class="note">À commander en début de repas <span class="jp">（食事の最初に注文を）</span></p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Poire au vin d’épices, pain d’épices croustillant et crémeux vanille</span> <span class="jp">（洋梨のスパイスワイン煮、バニラクリーム添え）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Spiced wine-poached pear, crispy gingerbread and vanilla cream</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Mont blanc, marrons confits, parfum de whisky tourbé</span> <span class="jp">（モンブラン、栗のコンフィとピートウイスキーの香り）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Mont Blanc, candied chestnuts with a hint of peaty whisky</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Pressé de pommes, crème brûlée à la vanille de Madagascar, glace au lait ribot</span> <span class="jp">（リンゴのプレッセとバニラのクレームブリュレ、バターミルクアイス）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Pressed apples, Madagascar vanilla crème brûlée, buttermilk ice cream</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Crêpes Suzette flambées au Grand Marnier</span> <span class="jp">（クレープシュゼット、グランマルニエのフランベ）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Crêpes Suzette flambéed with Grand Marnier</p>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Café ou Thé gourmand</span> <span class="jp">（カフェか紅茶のグルマン、小菓子付き）</span></span><span class="dots"></span><span class="price">19€</span></div>
-                <p class="en">Tea or Coffee ‘gourmand’, served with petit fours</p>
-              </li>
-            </ul>
-          </section>
-
-          <section class="tbmenu" id="tb-courses">
-            <div class="msec-head">
-              <h2 class="sec-fr">LES MENUS</h2>
-              <div class="sec-sub"><span class="jp-h">（コースメニュー）</span> <span class="en-h">Set Menus</span></div>
-            </div>
-
-            <article class="course item">
-              <div class="course-head">
-                <span class="fr">LE MENU PLM</span><span class="cprice">78€</span><br />
-                <span class="jp">（PLMコース）</span>
-                <div class="tagline">Paris Lyon Méditerranée</div>
-              </div>
-              <ul>
-                <li><span class="fr">Pâté en croûte de volaille et foie gras de canard, poires au vin rouge épicé</span> <span class="jp">（鶏と鴨フォアグラのパテ、洋梨の赤ワイン煮）</span></li>
-                <li class="ou">OU / OR</li>
-                <li><span class="fr">Tartare de dorade royale, huître creuse, gel de citron, crémeux de butternut et courge acidulée</span> <span class="jp">（真鯛のタルタル、牡蠣とレモンのジュレ）</span></li>
-                <li><span class="fr">Quenelles de brochet, sauce Newburgh, riz basmati grillé</span> <span class="jp">（カワカマスのクネル、ニューバーグソース）</span></li>
-                <li class="ou">OU / OR</li>
-                <li><span class="fr">« Cordon bleu », pomme purée, volaille fermière, jambon Prince de Paris et Comté</span> <span class="jp">（コルドンブルー、ポテトピューレ、地鶏とハム、コンテ）</span></li>
-                <li><span class="fr">Sélection de fromages affinés de nos régions</span> <span class="jp">（熟成チーズのセレクション）</span></li>
-                <li class="ou">OU / OR</li>
-                <li><span class="fr">Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（ババ・オ・ラム、バニラホイップ添え）</span></li>
-                <li class="ou">OU / OR</li>
-                <li><span class="fr">Suggestion de dessert du moment</span> <span class="jp">（本日のデザート）</span></li>
-              </ul>
-              <p class="cfoot">Boissons non comprises <span class="jp">（ドリンク別料金）</span></p>
-            </article>
-
-            <article class="course item">
-              <div class="course-head">
-                <span class="fr">LE MENU DU VOYAGEUR</span><span class="cprice">56€</span><br />
-                <span class="jp">（旅人コース）</span>
-              </div>
-              <ul>
-                <li><span class="fr">Gigot d’agneau de nos régions rôti, servi à la voiture de tranche, gratin dauphinois façon « Michel Rostang »</span> <span class="jp">（仔羊モモ肉のロースト、ポテトグラタン）</span></li>
-                <li><span class="fr">Millefeuille vanille et pommes caramélisées</span> <span class="jp">（バニラミルフィーユとキャラメリゼしたリンゴ）</span></li>
-              </ul>
-              <p class="cfoot">Servi en 45 minutes – Boissons non comprises <span class="jp">（45分で提供・ドリンク別）</span>／ *Menu proposé pour un maximum de 12 personnes <span class="jp">（最大12名まで）</span></p>
-            </article>
-
-            <article class="course item">
-              <div class="course-head">
-                <span class="fr">LE MENU DU TRAIN BLEU</span><span class="cprice">120€</span><br />
-                <span class="jp">（ル・トラン・ブルー コース）</span>
-              </div>
-              <ol>
-                <li><span class="fr">Gnocchis de pommes de terre à la truffe noire*, Beaufort d’Alpage</span> <span class="jp">（ニョッキ、黒トリュフとボーフォール）</span></li>
-                <li><span class="fr">Mousse de pigeon et foie gras de canard, figues et raisins, brioche feuilletée aux épices</span> <span class="jp">（ハトとフォアグラのムース）</span></li>
-                <li><span class="fr">Pointes de filet de Saint-Pierre rôties, barigoule d’artichauts à l’anguille fumée, jeunes poireaux et beurre de cresson</span> <span class="jp">（マトウダイのロースト、アーティチョークと燻製ウナギ）</span></li>
-                <li><span class="fr">Sorbet kalamansi-estragon et vodka</span> <span class="jp">（カラマンシーとタラゴンのソルベ、ウォッカ）</span></li>
-                <li><span class="fr">Filet de bœuf, sauce au poivre, pommes Darphin au persil simple</span> <span class="jp">（牛フィレ、胡椒ソースとダルファンポテト）</span></li>
-                <li><span class="fr">Sélection de fromages affinés de nos régions</span> <span class="jp">（熟成チーズのセレクション）</span></li>
-                <li><span class="fr">Poire au vin d’épices, pain d’épices croustillant et crémeux vanille</span> <span class="jp">（洋梨のスパイスワイン煮）</span></li>
-              </ol>
-              <p class="cfoot">Servi pour l’ensemble de la table, au déjeuner jusqu’à 14h et au dîner jusqu’à 22h – boissons non comprises <span class="jp">（テーブル全員分、ランチ14時・ディナー22時まで／ドリンク別）</span></p>
-            </article>
-
-            <article class="course item">
-              <div class="course-head">
-                <span class="fr">ACCORD METS ET VINS</span><span class="cprice">42€</span><br />
-                <span class="jp">（ワインペアリング）</span>
-                <div class="tagline">3 verres (15cl)</div>
-              </div>
-              <ul>
-                <li><span class="fr">Blanc – AOC Pouilly Fumé, Serge Dagueneau &amp; filles</span> <span class="jp">（白・プイィ・フュメ）</span></li>
-                <li><span class="fr">Blanc – AOC Chablis, Domaine Oliveira Lecestre</span> <span class="jp">（白・シャブリ）</span></li>
-                <li><span class="fr">Rouge – AOC Haut Médoc, Château Victoria</span> <span class="jp">（赤・オー・メドック）</span></li>
-              </ul>
-              <p class="cfoot">Servi uniquement avec le Menu du Train Bleu – Par personne <span class="jp">（上記コース専用・1名料金）</span></p>
-            </article>
-          </section>
-
-          <section class="tbmenu" id="tb-enfants">
-            <div class="msec-head">
-              <h2 class="sec-fr">LE MENU DES ENFANTS</h2>
-              <div class="sec-sub"><span class="jp-h">（お子様コース）</span> <span class="en-h">Children’s Menu</span></div>
-            </div>
-            <article class="course item">
-              <div class="course-head">
-                <span class="fr">MENU DES ENFANTS</span><span class="cprice">29€</span><br />
-                <span class="jp">（お子様コース）</span>
-                <div class="tagline">Jusqu’à 10 ans （10歳まで）</div>
-              </div>
-              <p class="note" style="text-align:center">Plat au choix parmi la sélection suivante, en portion adaptée pour les enfants <span class="jp">（下記から選べる子ども用ポーション）</span></p>
-              <ul>
-                <li><span class="fr">Quenelles de brochet, riz Basmati grillé</span> <span class="jp">（カワカマスのクネル、焼きバスマティライス）</span></li>
-                <li><span class="fr">Saint-Pierre rôti, barigoule d’artichauts</span> <span class="jp">（マトウダイのロースト、アーティチョークのバリグール）</span></li>
-                <li><span class="fr">Tartare de bœuf, frites maison</span> <span class="jp">（牛肉のタルタル、自家製フライ）</span></li>
-                <li><span class="fr">Gigot d’agneau, gratin dauphinois</span> <span class="jp">（仔羊モモ肉、ポテトグラタン）</span></li>
-                <li><span class="fr">« Cordon bleu », frites maison</span> <span class="jp">（コルドンブルー、自家製フライ）</span></li>
-                <li><span class="fr">Charlotte poire chocolat</span> OU <span class="fr">Assiette de glaces ou sorbets</span> <span class="jp">（洋梨とチョコのシャルロット、またはアイス盛り合わせ）</span></li>
-                <li><span class="fr">Jus de fruits (20cl) OU Soda (25cl) OU Eau minérale (50cl)</span> <span class="jp">（フルーツジュース、ソーダ、またはミネラルウォーター）</span></li>
-              </ul>
-            </article>
-
-            <h3 class="subhead">Macaron Train Bleu <span class="jp-h">（マカロン・トラン・ブルー）</span></h3>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Citron de Menton et Lavande de Provence</span> <span class="jp">（マントンのレモンとプロヴァンスのラベンダー）</span></span><span class="dots"></span><span class="price">×2 6,60€ · ×4 13,20€</span></div>
-                <p class="en">Menton lemon and lavender from Provence</p>
-              </li>
-            </ul>
-
-            <h3 class="subhead">Les Cafés et les Thés <span class="jp-h">（コーヒーと紅茶）</span></h3>
-            <ul class="items">
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Café « Finca El Platanillo »</span> <span class="jp">（コーヒー豆の銘柄）</span></span><span class="dots"></span><span class="price">7€</span></div>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Décaféiné</span> <span class="jp">（カフェインレス）</span></span><span class="dots"></span><span class="price">7€</span></div>
-              </li>
-              <li class="item">
-                <div class="mrow"><span class="name"><span class="fr">Les Thés &amp; Infusions (Mariage Frères)</span> <span class="jp">（紅茶とハーブティー、マリアージュ・フレール）</span></span><span class="dots"></span><span class="price">10,50€</span></div>
-                <p class="en">Casablanca, Fuji-yama, Darjeeling, Earl Grey — Verveine citronnée, Camomille, Tilleul</p>
-              </li>
-            </ul>
-          </section>
+<nav class="chips" aria-label="レストランメニューの目次">
+<a href="#tb-entrees">前菜</a>
+<a href="#tb-vegetal">ベジタリアン</a>
+<a href="#tb-poissons">魚料理</a>
+<a href="#tb-viandes">肉料理</a>
+<a href="#tb-salade">サラダとチーズ</a>
+<a href="#tb-desserts">デザート</a>
+<a href="#tb-courses">コース</a><a href="#tb-enfants">お子様・その他</a></nav>
+<section class="tbmenu" id="tb-entrees">
+<div class="msec-head"><h2 class="sec-fr">LES ENTRÉES</h2><div class="sec-sub"><span class="jp-h">（前菜）</span> <span class="en-h">Starters</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Pâté en croûte de volaille, pistache et foie gras de canard, mendiant, confit de châtaignes et coings</span> <span class="jp">（鶏肉とピスタチオ、鴨フォアグラのパテ・アン・クルート、ドライフルーツと栗・マルメロのコンフィ添え）</span></span><span class="dots"></span><span class="price">30€</span></div><p class="en">Poultry, pistachio and duck foie gras «pâté en croûte», dried fruit, chestnut and quince confit</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Tranches de Saint-Jacques et mulet noir à cru, crémeux de brocoli, gel citron, brocoli roussi et pickles</span> <span class="jp">（ホタテと黒ボラの薄切り（生）、ブロッコリーのクリーム、レモンのジュレ、焼きブロッコリーとピクルス）</span></span><span class="dots"></span><span class="price">39€</span></div><p class="en">Thinly sliced raw scallops and grey mullet, broccoli cream, lemon gel, charred broccoli and pickles</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Pressé de foie gras de canard au naturel et poireau fumé, petite brioche tiède</span> <span class="jp">（鴨フォアグラのプレッセと燻製ポロネギ、温かい小さなブリオッシュ添え）</span></span><span class="dots"></span><span class="price">36€</span></div><p class="en">Pressed natural duck foie gras and smoked leek, warm brioche</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Œufs mimosa, tarama et Caviar Osciètre, crème fraîche aux fines herbes et céréales toastées</span> <span class="jp">（ウフ・ミモザ、タラマとオシェトラキャビア、ハーブ入りクレーム・フレッシュと焼き穀物）</span></span><span class="dots"></span><span class="price">34€</span></div><p class="en">Deviled eggs with tarama and Ossetra caviar, herb sour cream and toasted grains</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Vol-au-vent de girolles, champignons et sot-l’y-laisse, sauce poulette</span> <span class="jp">（ジロール茸のヴォロヴァン、きのこと鶏のソリレス、プーレットソース）</span></span><span class="dots"></span><span class="price">35€</span></div><p class="en">Chanterelle vol-au-vent, wild mushrooms and chicken oyster, poulette sauce</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Gravlax de truite, tartare de betterave crapaudine au vieux vinaigre de Xérès, velours de betterave à l’estragon</span> <span class="jp">（マスのグラブラックス、シェリービネガー風味のビーツのタルタル、タラゴン入りビーツのヴェルーテ）</span></span><span class="dots"></span><span class="price">32€</span></div><p class="en">Trout gravlax, crapaudine beetroot tartare with aged Xérès vinegar, tarragon beetroot creamy</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Velouté de citrouille et châtaignes, chou fondant, croûtons de pain d’épices</span> <span class="jp">（かぼちゃと栗のヴルーテ、とろけるキャベツ、パンデピスのクルトン）</span></span><span class="dots"></span><span class="price">29€</span></div><p class="en">Pumpkin and chestnut velouté, tender braised cabbage, gingerbread croutons</p></li>
+</ul></section>
+<section class="tbmenu" id="tb-vegetal">
+<div class="msec-head"><h2 class="sec-fr">LE VÉGÉTAL</h2><div class="sec-sub"><span class="jp-h">（ベジタリアン）</span> <span class="en-h">Vegetarian recipe</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Fleur d’artichaut rôtie, mousseline de cœurs d’artichauts, mesclun d’herbes fraîches, vinaigrette au vieux Xérès</span> <span class="jp">（アーティチョークのロースト、アーティチョークの芯のムースリーヌ、フレッシュハーブのサラダ、シェリービネガーのドレッシング）</span></span><span class="dots"></span><span class="price">34€</span></div><p class="en">Roasted artichoke, artichoke heart mousseline, fresh herb mesclun, Xérès vinegar dressing</p></li>
+</ul></section>
+<section class="tbmenu" id="tb-poissons">
+<div class="msec-head"><h2 class="sec-fr">LES POISSONS</h2><div class="sec-sub"><span class="jp-h">（魚料理）</span> <span class="en-h">Fishes</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Dos de lieu jaune rôti, croûte d’herbes et de sarrasin, beurre blanc acidulé, risotto de sarrasin grillé, oignons fanes et champignons</span> <span class="jp">（ポラック（スケトウダラの仲間）のロースト、ハーブとそばの衣、酸味のあるブールブラン、焼きそばのリゾット、青ねぎときのこ）</span></span><span class="dots"></span><span class="price">42€</span></div><p class="en">Roasted pollock loin, herb and buckwheat crust, tangy beurre blanc, toasted buckwheat risotto, spring onions and mushrooms</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Quenelle de brochet sauce Newburgh, riz basmati croustillant</span> <span class="jp">（カワカマスのクネル、ニューバーグソース、カリカリのバスマティライス）</span></span><span class="dots"></span><span class="price">36€</span></div><p class="en">Pike quenelle, Newburgh sauce, crispy rice</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Noix de coquilles Saint-Jacques à la plancha, mitonné de légumes racines, couteaux de mer et salicornes, crème de Saint-Jacques</span> <span class="jp">（ホタテ貝柱の鉄板焼き、根菜の煮込み、マテ貝とシーアスパラガス、ホタテのクリームソース）</span></span><span class="dots"></span><span class="price">48€</span></div><p class="en">Scallops roasted, slow-cooked root vegetables, razor clams and samphire, scallop cream</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Bar entier en portefeuille flambé au fenouil, fenouil et pommes grenaille rôtis (à partager pour 2 personnes, selon arrivage)</span> <span class="jp">（スズキ丸ごとのフェンネル・フランベ、フェンネルと小じゃがいものロースト（2人分・入荷状況による））</span></span><span class="dots"></span><span class="price">120€</span></div><p class="en">Whole sea bass flambéed with fennel, fennel and roasted baby potatoes (for 2 people to share, depending on the catch)</p></li>
+</ul></section>
+<section class="tbmenu" id="tb-viandes">
+<div class="msec-head"><h2 class="sec-fr">LES VIANDES</h2><div class="sec-sub"><span class="jp-h">（肉料理）</span> <span class="en-h">Meats</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Gigot d’agneau de nos régions rôti, servi à la voiture de tranche, gratin dauphinois façon « Michel Rostang »</span> <span class="jp">（地元産仔羊モモ肉のロースト（ワゴンで切り分け）、ミシェル・ロスタン風ポテトグラタン）</span></span><span class="dots"></span><span class="price">47€</span></div><p class="en">Roast leg of local lamb, served at your table from the carving trolley, Michel Rostang’s potato gratin dauphinois</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Cœur de filet de bœuf au poivre flambé, mousseline de pommes de terre</span> <span class="jp">（牛フィレ肉の胡椒フランベ、じゃがいものムースリーヌ）</span></span><span class="dots"></span><span class="price">48€</span></div><p class="en">Pepper-flambéed beef fillet, mashed potatoes</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Lièvre à la royale sauce poivrade, taglierini à la crème</span> <span class="jp">（野ウサギのロワイヤル、胡椒ソース、クリームのタリエリーニ）</span></span><span class="dots"></span><span class="price">49€</span></div><p class="en">Hare « à la royale », pepper sauce, taglierini pasta with cream</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Fricassée de pintade fermière et foie gras de canard rôti, pot-au-feu de légumes d’automne</span> <span class="jp">（地飼いホロホロ鳥のフリカッセと鴨フォアグラのロースト、秋野菜のポトフ）</span></span><span class="dots"></span><span class="price">42€</span></div><p class="en">Free-range guinea fowl fricassee and roasted duck foie gras, autumn vegetables pot-au-feu</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Tartare de bœuf à votre goût, frites maison et salade de jeunes pousses</span> <span class="jp">（牛肉のタルタル（お好みの味付けで）、自家製フライと若芽サラダ）</span></span><span class="dots"></span><span class="price">38€</span></div><p class="en">Beef tartare, seasoned to your taste, home-made chips and baby leaf salad</p></li>
+</ul></section>
+<section class="tbmenu" id="tb-salade">
+<div class="msec-head"><h2 class="sec-fr">LA SALADE ET LES FROMAGES</h2><div class="sec-sub"><span class="jp-h">（サラダとチーズ）</span> <span class="en-h">Salad &amp; cheeses</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Salade de jeunes pousses assaisonnée à votre goût (huile d’olive des Baux de Provence, vinaigre de Xérès ou balsamique, abricots secs, noix et noisettes)</span> <span class="jp">（若芽サラダ、お好みのドレッシングで（プロヴァンスのオリーブオイル、シェリー酢またはバルサミコ酢、干しあんず、くるみとヘーゼルナッツ））</span></span><span class="dots"></span><span class="price">13€</span></div><p class="en">Baby leaf salad, dressed to your taste (Baux de Provence olive oil, sherry or balsamic vinegar, dried apricots, walnuts and hazelnuts)</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Plateau de fromages affinés de nos régions</span> <span class="jp">（地元の熟成チーズ盛り合わせ）</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Platter of local mature cheeses</p></li>
+</ul></section>
+<section class="tbmenu" id="tb-desserts">
+<div class="msec-head"><h2 class="sec-fr">LES DESSERTS</h2><div class="sec-sub"><span class="jp-h">（デザート）</span> <span class="en-h">Desserts</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（ババ・オ・ラム、柑橘風味ラムとバニラホイップ）</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Neapolitan rum baba, citrus-infused rum, vanilla whipped cream</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Soufflé chocolat Guanaja, éclats d’amandes, crème glacée café (à commander en début de repas)</span> <span class="jp">（グアナハチョコレートのスフレ、アーモンドの砕片、コーヒーアイスクリーム（食事の最初に注文を））</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Guanaja chocolate soufflé, almond shards, coffee ice cream (to be ordered at the start of the meal)</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Crêpes Suzette flambées au Grand Marnier</span> <span class="jp">（クレープ・シュゼット、グラン・マルニエのフランベ）</span></span><span class="dots"></span><span class="price">21€</span></div><p class="en">Crêpes Suzette flambéed with Grand Marnier</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Paris-Brest aux noisettes</span> <span class="jp">（ヘーゼルナッツのパリ・ブレスト）</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Hazelnut Paris-Brest</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Pressé de pomme et coing, sorbet pomme verte et shiso</span> <span class="jp">（りんごとマルメロのプレッセ、青りんごと紫蘇のソルベ）</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Pressed apple and quince, green apple and shiso sorbet</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Ananas rôti, crémeux rhum-raisin</span> <span class="jp">（パイナップルのロースト、ラムレーズンのクリーム）</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Roasted pineapple, rum and raisin cream</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Parfait glacé miel et agrumes</span> <span class="jp">（蜂蜜と柑橘のパルフェ・グラッセ）</span></span><span class="dots"></span><span class="price">16€</span></div><p class="en">Honey and citrus parfait glacé</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">Café ou Thé gourmand</span> <span class="jp">（カフェか紅茶のグルマン（小菓子付き））</span></span><span class="dots"></span><span class="price">19€</span></div><p class="en">Tea or coffee ‘gourmand’, served with petits fours</p></li>
+</ul></section>
+<section class="tbmenu" id="tb-courses">
+<div class="msec-head"><h2 class="sec-fr">LES MENUS</h2><div class="sec-sub"><span class="jp-h">（コース）</span> <span class="en-h">Set menus</span></div></div>
+<ul class="items"><li class="item"><div class="mrow"><span class="name"><span class="fr">LE MENU PLM — PARIS LYON MÉDITERRANÉE</span> <span class="jp">（PLMコース（パリ・リヨン・地中海））</span></span><span class="dots"></span><span class="price">78€</span></div>
+<p class="en"><span class="fr">Gravlax de truite, tartare de betterave crapaudine au vieux vinaigre de Xérès, velours de betterave à l’estragon</span> <span class="jp">（マスのグラブラックス、ビーツのタルタル添え）</span></p>
+<p class="en"><span class="fr">OU / OR — Pâté en croûte de volaille, pistache et foie gras de canard, mendiant, confit de châtaignes et coings</span> <span class="jp">（または 鶏肉とピスタチオ、鴨フォアグラのパテ・アン・クルート）</span></p>
+<p class="en"><span class="fr">Quenelle de brochet sauce Newburgh, riz basmati croustillant</span> <span class="jp">（カワカマスのクネル、ニューバーグソース）</span></p>
+<p class="en"><span class="fr">OU / OR — Fricassée de pintade fermière, pot-au-feu de légumes d’automne, bouillon lié au foie gras de canard</span> <span class="jp">（または ホロホロ鳥のフリカッセ、秋野菜のポトフ、フォアグラでとろみをつけたブイヨン）</span></p>
+<p class="en"><span class="fr">Sélection de fromages affinés de nos régions</span> <span class="jp">（熟成チーズのセレクション）</span></p>
+<p class="en"><span class="fr">OU / OR — Baba bouchon, rhum arrangé aux agrumes, crème fouettée vanillée</span> <span class="jp">（または ババ・オ・ラム、バニラホイップ添え）</span></p>
+<p class="en"><span class="fr">OU / OR — Dessert du jour</span> <span class="jp">（または 本日のデザート）</span></p>
+<p class="en"><span class="fr">Boissons non comprises</span> <span class="jp">（ドリンク別料金）</span></p>
+</li></ul>
+<ul class="items"><li class="item"><div class="mrow"><span class="name"><span class="fr">LE MENU DU VOYAGEUR</span> <span class="jp">（旅人コース（45分で提供・最大12名まで））</span></span><span class="dots"></span><span class="price">57€</span></div>
+<p class="en"><span class="fr">Gigot d’agneau de nos régions rôti, servi à la voiture de tranche, gratin dauphinois façon « Michel Rostang »</span> <span class="jp">（仔羊モモ肉のロースト、ポテトグラタン添え）</span></p>
+<p class="en"><span class="fr">Pavlova aux fruits exotiques</span> <span class="jp">（南国フルーツのパヴロヴァ）</span></p>
+<p class="en"><span class="fr">Servi en 45 minutes — Boissons non comprises</span> <span class="jp">（45分で提供・ドリンク別料金）</span></p>
+</li></ul>
+<ul class="items"><li class="item"><div class="mrow"><span class="name"><span class="fr">LE MENU DU TRAIN BLEU</span> <span class="jp">（ル・トラン・ブルー コース（テーブル全員分、ランチ14時・ディナー22時まで））</span></span><span class="dots"></span><span class="price">120€</span></div>
+<p class="en"><span class="fr">Œufs mimosa, tarama et Caviar Osciètre, crème fraîche aux fines herbes et céréales toastées</span> <span class="jp">（ウフ・ミモザ、タラマとオシェトラキャビア）</span></p>
+<p class="en"><span class="fr">Pressé de foie gras de canard au naturel et poireau fumé, petite brioche tiède</span> <span class="jp">（鴨フォアグラのプレッセと燻製ポロネギ）</span></p>
+<p class="en"><span class="fr">Dos de lieu jaune rôti, croûte d’herbes et de sarrasin, beurre blanc acidulé, risotto de sarrasin grillé, oignons fanes et champignons « bouton »</span> <span class="jp">（ポラックのロースト、ハーブとそばの衣、ブールブラン）</span></p>
+<p class="en"><span class="fr">Sorbet pomme-shiso et gin</span> <span class="jp">（りんごと紫蘇、ジンのソルベ）</span></p>
+<p class="en"><span class="fr">Cœur de filet de bœuf au poivre, mousseline de pommes de terre</span> <span class="jp">（牛フィレ肉の胡椒風味、じゃがいものムースリーヌ）</span></p>
+<p class="en"><span class="fr">Sélection de fromages affinés de nos régions</span> <span class="jp">（熟成チーズのセレクション）</span></p>
+<p class="en"><span class="fr">Parfait glacé miel et agrumes</span> <span class="jp">（蜂蜜と柑橘のパルフェ・グラッセ）</span></p>
+<p class="en"><span class="fr">Boissons non comprises</span> <span class="jp">（ドリンク別料金）</span></p>
+</li></ul>
+<ul class="items"><li class="item"><div class="mrow"><span class="name"><span class="fr">ACCORD METS ET VINS</span> <span class="jp">（ワインペアリング（上記コース専用・1名料金、グラス3杯））</span></span><span class="dots"></span><span class="price">42€</span></div>
+<p class="en"><span class="fr">Blanc AOC Pouilly Fumé Serge Dagueneau &amp; filles</span> <span class="jp">（白・プイィ・フュメ）</span></p>
+<p class="en"><span class="fr">Blanc AOC Chablis Domaine Oliveira Lecestre</span> <span class="jp">（白・シャブリ）</span></p>
+<p class="en"><span class="fr">Rouge AOC Haut Médoc Château Victoria</span> <span class="jp">（赤・オー・メドック）</span></p>
+</li></ul>
+</section>
+<section class="tbmenu" id="tb-enfants">
+<div class="msec-head"><h2 class="sec-fr">ENFANTS &amp; AUTRES</h2><div class="sec-sub"><span class="jp-h">（お子様・その他）</span> <span class="en-h">Children &amp; others</span></div></div>
+<ul class="items">
+<li class="item"><div class="mrow"><span class="name"><span class="fr">LE MENU DES ENFANTS (jusqu’à 10 ans)</span> <span class="jp">（お子様コース（10歳まで））</span></span><span class="dots"></span><span class="price">29€</span></div><p class="en">Lieu jaune rôti, riz croustillant OU Taglierini et sot-l’y-laisse au jus OU Gigot d’agneau, gratin dauphinois OU Steak haché, frites maison — Tarte chocolat gianduja OU glaces/sorbets — Jus de fruits, soda ou eau minérale（ポラックのロースト／タリエリーニと鶏のソリレス／仔羊のロースト／ハンバーグとフライから選択、デザートと飲み物付き）</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">MACARON TRAIN BLEU — Citron de Menton et Lavande de Provence</span> <span class="jp">（マカロン・トラン・ブルー（マントンのレモンとプロヴァンスのラベンダー））</span></span><span class="dots"></span><span class="price">2個 6,60€ / 4個 13,20€</span></div><p class="en">Menton lemon and lavender from Provence</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">LES CAFÉS — Finca El Platanillo / Décaféiné</span> <span class="jp">（コーヒー（フィンカ・エル・プラタニージョ／カフェインレス））</span></span><span class="dots"></span><span class="price">7€</span></div><p class="en">Coffees</p></li>
+<li class="item"><div class="mrow"><span class="name"><span class="fr">LES THÉS &amp; INFUSIONS (Mariage Frères) — Casablanca, Fuji-yama, Darjeeling, Earl Grey, Verveine citronnée, Camomille, Tilleul</span> <span class="jp">（紅茶とハーブティー（マリアージュ・フレール））</span></span><span class="dots"></span><span class="price">10,50€</span></div><p class="en">Teas &amp; herbal teas</p></li>
+</ul></section>
         </div>
 
         <!-- ================= BAR LOUNGE ================= -->
@@ -2427,7 +2471,7 @@
           </section>
         </div>
         </div>
-        <p class="note-src">* Tuber melanosporum(黒トリュフの学名)。バーラウンジの価格は税・サービス料込み(Prix nets – Service compris)。L’abus d’alcool est dangereux pour la santé. À consommer avec modération.(お酒は適量を心がけてください)<br />出典: Le Train Bleu 公式サイトのメニューPDF — <a href="https://www.le-train-bleu.com/media/original/5aafbd337650f/carte-restaurant-janv-2026.pdf" target="_blank" rel="noopener">レストランメニュー(2026年1月版)</a> / <a href="https://www.le-train-bleu.com/media/original/carte-lounge-ete.pdf" target="_blank" rel="noopener">バーラウンジメニュー</a> / <a href="https://www.le-train-bleu.com/en/" target="_blank" rel="noopener">公式サイト</a></p>
+        <p class="note-src">* Tuber melanosporum(黒トリュフの学名)。バーラウンジの価格は税・サービス料込み(Prix nets – Service compris)。L’abus d’alcool est dangereux pour la santé. À consommer avec modération.(お酒は適量を心がけてください)<br />出典: Le Train Bleu 公式サイトのメニューPDF — <a href="https://www.le-train-bleu.com/media/original/5bab5445e563e/carte-automne-2026.pdf" target="_blank" rel="noopener">レストランメニュー(秋2026年版)</a> / <a href="https://www.le-train-bleu.com/media/original/carte-lounge-ete.pdf" target="_blank" rel="noopener">バーラウンジメニュー</a> / <a href="https://www.le-train-bleu.com/en/" target="_blank" rel="noopener">公式サイト</a></p>
       </section>
 
       <footer>
